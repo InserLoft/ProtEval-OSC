@@ -1,0 +1,40 @@
+{
+  "id": "osc-motif-012",
+  "track": "osc",
+  "family": "motif",
+  "prefix": "VPFLLSFNNLSYNVVLRRRFDFSRRKTASVKTLLDDITGEARDGEILAVL",
+  "target_length": [
+    204,
+    254
+  ],
+  "max_new_tokens": 204,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "motif",
+      "pattern": "G.{4}GK[TS]",
+      "name": "walker_a"
+    },
+    {
+      "type": "motif",
+      "pattern": "[LIVMFYW]{4}DE",
+      "name": "walker_b"
+    },
+    {
+      "type": "length",
+      "min": 204,
+      "max": 254
+    }
+  ],
+  "source": {
+    "uniprot": "Q9M2V5",
+    "protein": "ABC transporter G family member 18 (ABC transporter ABCG.18) (AtABCG18) (Probable white-brown complex homolog protein 18) (AtWBC18)",
+    "organism": "Arabidopsis thaliana (Mouse-ear cress)",
+    "first_public": "",
+    "note": "motif ploop at absolute positions [108, 236] in the full protein (708 aa); prefix is the 50 aa immediately upstream of the first motif; canonical is the real fragment [58:272]"
+  },
+  "canonical_solution": "VPFLLSFNNLSYNVVLRRRFDFSRRKTASVKTLLDDITGEARDGEILAVLGGSGAGKSTLIDALAGRVAEDSLKGTVTLNGEKVLQSRLLKVISAYVMQDDLLFPMLTVKETLMFASEFRLPRSLPKSKKMERVETLIDQLGLRNAADTVIGDEGHRGVSGGERRRVSIGIDIIHDPILLFLDEPTSGLDSTNAFMVVQVLKRIAQSGSVVIMS",
+  "version": "1.0"
+}

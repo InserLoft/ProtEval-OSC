@@ -1,0 +1,35 @@
+{
+  "id": "osc-motif-010",
+  "track": "osc",
+  "family": "motif",
+  "prefix": "MMKRLSSSDSVGGLISLCPTTSTDEQSPRRYGGREFQSMLEGYEEEEEAI",
+  "target_length": [
+    160,
+    210
+  ],
+  "max_new_tokens": 160,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "motif",
+      "pattern": "L.{6}L.{6}L.{6}L",
+      "name": "leuzip"
+    },
+    {
+      "type": "length",
+      "min": 160,
+      "max": 210
+    }
+  ],
+  "source": {
+    "uniprot": "P46668",
+    "protein": "Homeobox-leucine zipper protein ATHB-6 (HD-ZIP protein ATHB-6) (Homeodomain transcription factor ATHB-6)",
+    "organism": "Arabidopsis thaliana (Mouse-ear cress)",
+    "first_public": "",
+    "note": "motif leuzip at [118]; prefix is the first 50 aa; canonical is the real sequence truncated 30 aa past the last motif (full protein is 311 aa)"
+  },
+  "canonical_solution": "MMKRLSSSDSVGGLISLCPTTSTDEQSPRRYGGREFQSMLEGYEEEEEAIVEERGHVGLSEKKRRLSINQVKALEKNFELENKLEPERKVKLAQELGLQPRQVAVWFQNRRARWKTKQLEKDYGVLKTQYDSLRHNFDSLRRDNESLLQEISKLKTKLNGGGGEEEEEEN",
+  "version": "1.0"
+}

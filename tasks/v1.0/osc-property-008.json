@@ -1,0 +1,37 @@
+{
+  "id": "osc-property-008",
+  "track": "osc",
+  "family": "property",
+  "prefix": "MTENSTSAPAAKPKRAKASKKSTDHPKYSDMIVAAIQAEKNRAGSSRQSI",
+  "target_length": [
+    184,
+    234
+  ],
+  "max_new_tokens": 184,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "property",
+      "property": "pi",
+      "min": 10.4,
+      "max": 11.4,
+      "name": "pi_high"
+    },
+    {
+      "type": "length",
+      "min": 184,
+      "max": 234
+    }
+  ],
+  "source": {
+    "uniprot": "P10922",
+    "protein": "Histone H1.0 (Histone H1') (Histone H1(0)) (MyD196) [Cleaved into: Histone H1.0, N-terminally processed]",
+    "organism": "Mus musculus (Mouse)",
+    "first_public": "",
+    "note": "property pi of canonical sequence is 10.90; target window [10.4, 11.4]"
+  },
+  "canonical_solution": "MTENSTSAPAAKPKRAKASKKSTDHPKYSDMIVAAIQAEKNRAGSSRQSIQKYIKSHYKVGENADSQIKLSIKRLVTTGVLKQTKGVGASGSFRLAKGDEPKRSVAFKKTKKEVKKVATPKKAAKPKKAASKAPSKKPKATPVKKAKKKPAATPKKAKKPKVVKVKPVKASKPKKAKTVKPKAKSSAKRASKKK",
+  "version": "1.0"
+}

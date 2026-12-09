@@ -1,0 +1,45 @@
+{
+  "id": "osc-motif-015",
+  "track": "osc",
+  "family": "motif",
+  "prefix": "GENMGLAVQYLDPRGRLRSADSENALSVQERNVPTKSPSAPINWRRGKLL",
+  "target_length": [
+    211,
+    261
+  ],
+  "max_new_tokens": 211,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "motif",
+      "pattern": "G.G..G",
+      "name": "gly_loop"
+    },
+    {
+      "type": "motif",
+      "pattern": "HRD",
+      "name": "hrd"
+    },
+    {
+      "type": "motif",
+      "pattern": "DFG",
+      "name": "dfg"
+    },
+    {
+      "type": "length",
+      "min": 211,
+      "max": 261
+    }
+  ],
+  "source": {
+    "uniprot": "Q99759",
+    "protein": "Mitogen-activated protein kinase kinase kinase 3 (EC 2.7.11.25) (MAPK/ERK kinase kinase 3) (MEK kinase 3) (MEKK 3)",
+    "organism": "Homo sapiens (Human)",
+    "first_public": "",
+    "note": "motif kinase at absolute positions [368, 486, 506] in the full protein (626 aa); prefix is the 50 aa immediately upstream of the first motif; canonical is the real fragment [318:539]"
+  },
+  "canonical_solution": "GENMGLAVQYLDPRGRLRSADSENALSVQERNVPTKSPSAPINWRRGKLLGQGAFGRVYLCYDVDTGRELASKQVQFDPDSPETSKEVSALECEIQLLKNLQHERIVQYYGCLRDRAEKTLTIFMEYMPGGSVKDQLKAYGALTESVTRKYTRQILEGMSYLHSNMIVHRDIKGANILRDSAGNVKLGDFGASKRLQTICMSGTGMRSVTGTPYWMSPEVI",
+  "version": "1.0"
+}

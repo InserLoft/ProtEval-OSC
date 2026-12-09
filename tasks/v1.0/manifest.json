@@ -1,0 +1,1487 @@
+[
+  {
+    "id": "osc-family-001",
+    "kind": "family-Thioredoxin",
+    "accession": "Q9SEU6",
+    "audit": {
+      "id": "osc-family-001",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "193 aa, all standard",
+          "type": "valid_aa"
+        },
+        "Thioredoxin": {
+          "passed": true,
+          "detail": "PF00085 hit: best hit Thioredoxin E=3.04e-35 (< 1e-05)",
+          "type": "family"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 193 in [183, 233]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-family-002",
+    "kind": "family-SH2",
+    "accession": "Q6P6U0",
+    "audit": {
+      "id": "osc-family-002",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "259 aa, all standard",
+          "type": "valid_aa"
+        },
+        "SH2": {
+          "passed": true,
+          "detail": "PF00017 hit: best hit SH2 E=2.65e-33 (< 1e-05)",
+          "type": "family"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 259 in [249, 299]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-family-003",
+    "kind": "family-HLH",
+    "accession": "P19360",
+    "audit": {
+      "id": "osc-family-003",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "200 aa, all standard",
+          "type": "valid_aa"
+        },
+        "HLH": {
+          "passed": true,
+          "detail": "PF00010 hit: best hit HLH E=1.75e-23 (< 1e-05)",
+          "type": "family"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 200 in [190, 240]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-family-004",
+    "kind": "family-RRM_1",
+    "accession": "Q14498",
+    "audit": {
+      "id": "osc-family-004",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "260 aa, all standard",
+          "type": "valid_aa"
+        },
+        "RRM_1": {
+          "passed": true,
+          "detail": "PF00076 hit: best hit RRM_1 E=3.13e-16 (< 1e-05)",
+          "type": "family"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 260 in [250, 300]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-family-005",
+    "kind": "family-Pkinase",
+    "accession": "Q8IY84",
+    "audit": {
+      "id": "osc-family-005",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "331 aa, all standard",
+          "type": "valid_aa"
+        },
+        "Pkinase": {
+          "passed": true,
+          "detail": "PF00069 hit: best hit Pkinase E=2.91e-76 (< 1e-05)",
+          "type": "family"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 331 in [321, 371]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-family-006",
+    "kind": "family-Response_reg",
+    "accession": "Q6LA42",
+    "audit": {
+      "id": "osc-family-006",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "198 aa, all standard",
+          "type": "valid_aa"
+        },
+        "Response_reg": {
+          "passed": true,
+          "detail": "PF00072 hit: best hit Response_reg E=3.94e-27 (< 1e-05)",
+          "type": "family"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 198 in [188, 238]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-family-007",
+    "kind": "family-adh_short",
+    "accession": "P51658",
+    "audit": {
+      "id": "osc-family-007",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "271 aa, all standard",
+          "type": "valid_aa"
+        },
+        "adh_short": {
+          "passed": true,
+          "detail": "PF00106 hit: best hit adh_short E=2.15e-51 (< 1e-05)",
+          "type": "family"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 271 in [261, 311]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-family-008",
+    "kind": "family-ABC_tran",
+    "accession": "P60752",
+    "audit": {
+      "id": "osc-family-008",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "290 aa, all standard",
+          "type": "valid_aa"
+        },
+        "ABC_tran": {
+          "passed": true,
+          "detail": "PF00005 hit: best hit ABC_tran E=1.01e-40 (< 1e-05)",
+          "type": "family"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 290 in [280, 330]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-family-009",
+    "kind": "family-GTP_EFTU",
+    "accession": "P54835",
+    "audit": {
+      "id": "osc-family-009",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "276 aa, all standard",
+          "type": "valid_aa"
+        },
+        "GTP_EFTU": {
+          "passed": true,
+          "detail": "PF00009 hit: best hit GTP_EFTU E=5.56e-65 (< 1e-05)",
+          "type": "family"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 276 in [266, 316]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-family-010",
+    "kind": "family-SH3_1",
+    "accession": "Q8IZP0",
+    "audit": {
+      "id": "osc-family-010",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "112 aa, all standard",
+          "type": "valid_aa"
+        },
+        "SH3_1": {
+          "passed": true,
+          "detail": "PF00018 hit: best hit SH3_1 E=1.28e-21 (< 1e-05)",
+          "type": "family"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 112 in [102, 152]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-family-011",
+    "kind": "family-Asp",
+    "accession": "Q8IM15",
+    "audit": {
+      "id": "osc-family-011",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "362 aa, all standard",
+          "type": "valid_aa"
+        },
+        "Asp": {
+          "passed": true,
+          "detail": "PF00026 hit: best hit Asp E=1.74e-65 (< 1e-05)",
+          "type": "family"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 362 in [352, 402]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-family-012",
+    "kind": "family-AAA",
+    "accession": "B2RYN7",
+    "audit": {
+      "id": "osc-family-012",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "209 aa, all standard",
+          "type": "valid_aa"
+        },
+        "AAA": {
+          "passed": true,
+          "detail": "PF00004 hit: best hit AAA E=2.52e-44 (< 1e-05)",
+          "type": "family"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 209 in [199, 249]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-family-013",
+    "kind": "family-MCPsignal",
+    "accession": "Q9I6V2",
+    "audit": {
+      "id": "osc-family-013",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "172 aa, all standard",
+          "type": "valid_aa"
+        },
+        "MCPsignal": {
+          "passed": true,
+          "detail": "PF00015 hit: best hit MCPsignal E=1.21e-32 (< 1e-05)",
+          "type": "family"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 172 in [162, 212]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-family-014",
+    "kind": "family-CSD",
+    "accession": "Q28618",
+    "audit": {
+      "id": "osc-family-014",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "150 aa, all standard",
+          "type": "valid_aa"
+        },
+        "CSD": {
+          "passed": true,
+          "detail": "PF00313 hit: best hit CSD E=9.82e-30 (< 1e-05)",
+          "type": "family"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 150 in [140, 190]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-family-015",
+    "kind": "family-FKBP",
+    "accession": "Q9NYL4",
+    "audit": {
+      "id": "osc-family-015",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "167 aa, all standard",
+          "type": "valid_aa"
+        },
+        "FKBP": {
+          "passed": true,
+          "detail": "PF00254 hit: best hit FKBP_C E=1.12e-30 (< 1e-05)",
+          "type": "family"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 167 in [157, 207]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-family-016",
+    "kind": "family-zf-C2H2",
+    "accession": "Q96BR6",
+    "audit": {
+      "id": "osc-family-016",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "102 aa, all standard",
+          "type": "valid_aa"
+        },
+        "zf-C2H2": {
+          "passed": true,
+          "detail": "PF00096 hit: best hit zf-C2H2 E=3.81e-15 (< 1e-05)",
+          "type": "family"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 102 in [92, 142]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-motif-001",
+    "kind": "motif-c2h2",
+    "accession": "Q15973",
+    "audit": {
+      "id": "osc-motif-001",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "174 aa, all standard",
+          "type": "valid_aa"
+        },
+        "c2h2": {
+          "passed": true,
+          "detail": "motif 'C.{2}C.{12}H.{3}H' at 123-144",
+          "type": "motif"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 174 in [164, 214]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-motif-002",
+    "kind": "motif-c2h2",
+    "accession": "Q9UID6",
+    "audit": {
+      "id": "osc-motif-002",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "285 aa, all standard",
+          "type": "valid_aa"
+        },
+        "c2h2": {
+          "passed": true,
+          "detail": "motif 'C.{2}C.{12}H.{3}H' at 234-255",
+          "type": "motif"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 285 in [275, 325]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-motif-003",
+    "kind": "motif-c2h2",
+    "accession": "Q8IZC7",
+    "audit": {
+      "id": "osc-motif-003",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "154 aa, all standard",
+          "type": "valid_aa"
+        },
+        "c2h2": {
+          "passed": true,
+          "detail": "motif 'C.{2}C.{12}H.{3}H' at 103-124",
+          "type": "motif"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 154 in [144, 194]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-motif-004",
+    "kind": "motif-c2h2",
+    "accession": "Q6ZNH5",
+    "audit": {
+      "id": "osc-motif-004",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "158 aa, all standard",
+          "type": "valid_aa"
+        },
+        "c2h2": {
+          "passed": true,
+          "detail": "motif 'C.{2}C.{12}H.{3}H' at 107-128",
+          "type": "motif"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 158 in [148, 198]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-motif-005",
+    "kind": "motif-efhand",
+    "accession": "Q9SRE6",
+    "audit": {
+      "id": "osc-motif-005",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "93 aa, all standard",
+          "type": "valid_aa"
+        },
+        "efhand": {
+          "passed": true,
+          "detail": "motif 'D.[DNS][^ILVFYW][DENSTG][DNQGHRK][^GP][LIVMC][DENQSTAGC]..[DE]' at 51-63",
+          "type": "motif"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 93 in [83, 133]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-motif-006",
+    "kind": "motif-efhand",
+    "accession": "Q9FIH9",
+    "audit": {
+      "id": "osc-motif-006",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "99 aa, all standard",
+          "type": "valid_aa"
+        },
+        "efhand": {
+          "passed": true,
+          "detail": "motif 'D.[DNS][^ILVFYW][DENSTG][DNQGHRK][^GP][LIVMC][DENQSTAGC]..[DE]' at 57-69",
+          "type": "motif"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 99 in [89, 139]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-motif-007",
+    "kind": "motif-efhand",
+    "accession": "Q338P8",
+    "audit": {
+      "id": "osc-motif-007",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "97 aa, all standard",
+          "type": "valid_aa"
+        },
+        "efhand": {
+          "passed": true,
+          "detail": "motif 'D.[DNS][^ILVFYW][DENSTG][DNQGHRK][^GP][LIVMC][DENQSTAGC]..[DE]' at 55-67",
+          "type": "motif"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 97 in [87, 137]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-motif-008",
+    "kind": "motif-leuzip",
+    "accession": "P46603",
+    "audit": {
+      "id": "osc-motif-008",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "228 aa, all standard",
+          "type": "valid_aa"
+        },
+        "leuzip": {
+          "passed": true,
+          "detail": "motif 'L.{6}L.{6}L.{6}L' at 176-198",
+          "type": "motif"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 228 in [218, 268]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-motif-009",
+    "kind": "motif-leuzip",
+    "accession": "Q6AYB8",
+    "audit": {
+      "id": "osc-motif-009",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "234 aa, all standard",
+          "type": "valid_aa"
+        },
+        "leuzip": {
+          "passed": true,
+          "detail": "motif 'L.{6}L.{6}L.{6}L' at 182-204",
+          "type": "motif"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 234 in [224, 274]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-motif-010",
+    "kind": "motif-leuzip",
+    "accession": "P46668",
+    "audit": {
+      "id": "osc-motif-010",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "170 aa, all standard",
+          "type": "valid_aa"
+        },
+        "leuzip": {
+          "passed": true,
+          "detail": "motif 'L.{6}L.{6}L.{6}L' at 118-140",
+          "type": "motif"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 170 in [160, 210]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-motif-011",
+    "kind": "motif-ploop",
+    "accession": "Q8LPJ4",
+    "audit": {
+      "id": "osc-motif-011",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "213 aa, all standard",
+          "type": "valid_aa"
+        },
+        "walker_a": {
+          "passed": true,
+          "detail": "motif 'G.{4}GK[TS]' at 50-58",
+          "type": "motif"
+        },
+        "walker_b": {
+          "passed": true,
+          "detail": "motif '[LIVMFYW]{4}DE' at 177-183",
+          "type": "motif"
+        },
+        "length-3": {
+          "passed": true,
+          "detail": "length 213 in [203, 253]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-motif-012",
+    "kind": "motif-ploop",
+    "accession": "Q9M2V5",
+    "audit": {
+      "id": "osc-motif-012",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "214 aa, all standard",
+          "type": "valid_aa"
+        },
+        "walker_a": {
+          "passed": true,
+          "detail": "motif 'G.{4}GK[TS]' at 50-58",
+          "type": "motif"
+        },
+        "walker_b": {
+          "passed": true,
+          "detail": "motif '[LIVMFYW]{4}DE' at 178-184",
+          "type": "motif"
+        },
+        "length-3": {
+          "passed": true,
+          "detail": "length 214 in [204, 254]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-motif-013",
+    "kind": "motif-ploop",
+    "accession": "P31826",
+    "audit": {
+      "id": "osc-motif-013",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "193 aa, all standard",
+          "type": "valid_aa"
+        },
+        "walker_a": {
+          "passed": true,
+          "detail": "motif 'G.{4}GK[TS]' at 50-58",
+          "type": "motif"
+        },
+        "walker_b": {
+          "passed": true,
+          "detail": "motif '[LIVMFYW]{4}DE' at 157-163",
+          "type": "motif"
+        },
+        "length-3": {
+          "passed": true,
+          "detail": "length 193 in [183, 233]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-motif-014",
+    "kind": "motif-kinase",
+    "accession": "Q02750",
+    "audit": {
+      "id": "osc-motif-014",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "216 aa, all standard",
+          "type": "valid_aa"
+        },
+        "gly_loop": {
+          "passed": true,
+          "detail": "motif 'G.G..G' at 50-56",
+          "type": "motif"
+        },
+        "hrd": {
+          "passed": true,
+          "detail": "motif 'HRD' at 163-166",
+          "type": "motif"
+        },
+        "dfg": {
+          "passed": true,
+          "detail": "motif 'DFG' at 183-186",
+          "type": "motif"
+        },
+        "length-4": {
+          "passed": true,
+          "detail": "length 216 in [206, 256]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-motif-015",
+    "kind": "motif-kinase",
+    "accession": "Q99759",
+    "audit": {
+      "id": "osc-motif-015",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "221 aa, all standard",
+          "type": "valid_aa"
+        },
+        "gly_loop": {
+          "passed": true,
+          "detail": "motif 'G.G..G' at 50-56",
+          "type": "motif"
+        },
+        "hrd": {
+          "passed": true,
+          "detail": "motif 'HRD' at 168-171",
+          "type": "motif"
+        },
+        "dfg": {
+          "passed": true,
+          "detail": "motif 'DFG' at 188-191",
+          "type": "motif"
+        },
+        "length-4": {
+          "passed": true,
+          "detail": "length 221 in [211, 261]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-motif-016",
+    "kind": "motif-kinase",
+    "accession": "Q13163",
+    "audit": {
+      "id": "osc-motif-016",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "211 aa, all standard",
+          "type": "valid_aa"
+        },
+        "gly_loop": {
+          "passed": true,
+          "detail": "motif 'G.G..G' at 50-56",
+          "type": "motif"
+        },
+        "hrd": {
+          "passed": true,
+          "detail": "motif 'HRD' at 158-161",
+          "type": "motif"
+        },
+        "dfg": {
+          "passed": true,
+          "detail": "motif 'DFG' at 178-181",
+          "type": "motif"
+        },
+        "length-4": {
+          "passed": true,
+          "detail": "length 211 in [201, 251]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-property-001",
+    "kind": "property-charge_high",
+    "accession": "P16403",
+    "audit": {
+      "id": "osc-property-001",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "213 aa, all standard",
+          "type": "valid_aa"
+        },
+        "charge_high": {
+          "passed": true,
+          "detail": "net charge at pH 7.0 54.46 in [52.46, 56.46]",
+          "type": "property"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 213 in [203, 253]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-property-002",
+    "kind": "property-charge_high",
+    "accession": "Q6DN03",
+    "audit": {
+      "id": "osc-property-002",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "193 aa, all standard",
+          "type": "valid_aa"
+        },
+        "charge_high": {
+          "passed": true,
+          "detail": "net charge at pH 7.0 29.84 in [27.84, 31.84]",
+          "type": "property"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 193 in [183, 233]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-property-003",
+    "kind": "property-charge_high",
+    "accession": "P53551",
+    "audit": {
+      "id": "osc-property-003",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "258 aa, all standard",
+          "type": "valid_aa"
+        },
+        "charge_high": {
+          "passed": true,
+          "detail": "net charge at pH 7.0 41.47 in [39.47, 43.47]",
+          "type": "property"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 258 in [248, 298]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-property-004",
+    "kind": "property-charge_high",
+    "accession": "P10412",
+    "audit": {
+      "id": "osc-property-004",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "219 aa, all standard",
+          "type": "valid_aa"
+        },
+        "charge_high": {
+          "passed": true,
+          "detail": "net charge at pH 7.0 58.46 in [56.46, 60.46]",
+          "type": "property"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 219 in [209, 259]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-property-005",
+    "kind": "property-pi_high",
+    "accession": "P07305",
+    "audit": {
+      "id": "osc-property-005",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "194 aa, all standard",
+          "type": "valid_aa"
+        },
+        "pi_high": {
+          "passed": true,
+          "detail": "isoelectric point 10.84 in [10.34, 11.34]",
+          "type": "property"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 194 in [184, 234]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-property-006",
+    "kind": "property-pi_high",
+    "accession": "Q75WM6",
+    "audit": {
+      "id": "osc-property-006",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "255 aa, all standard",
+          "type": "valid_aa"
+        },
+        "pi_high": {
+          "passed": true,
+          "detail": "isoelectric point 11.77 in [11.27, 12.27]",
+          "type": "property"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 255 in [245, 295]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-property-007",
+    "kind": "property-pi_high",
+    "accession": "P43278",
+    "audit": {
+      "id": "osc-property-007",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "194 aa, all standard",
+          "type": "valid_aa"
+        },
+        "pi_high": {
+          "passed": true,
+          "detail": "isoelectric point 10.90 in [10.4, 11.4]",
+          "type": "property"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 194 in [184, 234]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-property-008",
+    "kind": "property-pi_high",
+    "accession": "P10922",
+    "audit": {
+      "id": "osc-property-008",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "194 aa, all standard",
+          "type": "valid_aa"
+        },
+        "pi_high": {
+          "passed": true,
+          "detail": "isoelectric point 10.90 in [10.4, 11.4]",
+          "type": "property"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 194 in [184, 234]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-property-009",
+    "kind": "property-pi_low",
+    "accession": "P30188",
+    "audit": {
+      "id": "osc-property-009",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "216 aa, all standard",
+          "type": "valid_aa"
+        },
+        "pi_low": {
+          "passed": true,
+          "detail": "isoelectric point 4.74 in [4.24, 5.24]",
+          "type": "property"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 216 in [206, 256]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-property-010",
+    "kind": "property-pi_low",
+    "accession": "P06837",
+    "audit": {
+      "id": "osc-property-010",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "227 aa, all standard",
+          "type": "valid_aa"
+        },
+        "pi_low": {
+          "passed": true,
+          "detail": "isoelectric point 4.63 in [4.13, 5.13]",
+          "type": "property"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 227 in [217, 267]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-property-011",
+    "kind": "property-pi_low",
+    "accession": "Q9BTT0",
+    "audit": {
+      "id": "osc-property-011",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "120 aa, all standard",
+          "type": "valid_aa"
+        },
+        "pi_low": {
+          "passed": true,
+          "detail": "isoelectric point 4.05 in [3.6, 4.2]",
+          "type": "property"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 120 in [110, 160]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-property-012",
+    "kind": "property-gravy_high",
+    "accession": "P27449",
+    "audit": {
+      "id": "osc-property-012",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "155 aa, all standard",
+          "type": "valid_aa"
+        },
+        "gravy_high": {
+          "passed": true,
+          "detail": "GRAVY 1.04 in [0.74, 1.34]",
+          "type": "property"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 155 in [145, 195]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-property-013",
+    "kind": "property-pi_low",
+    "accession": "Q9FVE6",
+    "audit": {
+      "id": "osc-property-013",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "160 aa, all standard",
+          "type": "valid_aa"
+        },
+        "pi_low": {
+          "passed": true,
+          "detail": "isoelectric point 4.25 in [4.0, 4.5]",
+          "type": "property"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 160 in [150, 200]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-property-014",
+    "kind": "property-gravy_high",
+    "accession": "Q16617",
+    "audit": {
+      "id": "osc-property-014",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "100 aa, all standard",
+          "type": "valid_aa"
+        },
+        "gravy_high": {
+          "passed": true,
+          "detail": "GRAVY 1.01 in [0.9, 1.4]",
+          "type": "property"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 100 in [90, 140]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-property-015",
+    "kind": "property-gravy_high",
+    "accession": "P21926",
+    "audit": {
+      "id": "osc-property-015",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "100 aa, all standard",
+          "type": "valid_aa"
+        },
+        "gravy_high": {
+          "passed": true,
+          "detail": "GRAVY 1.05 in [0.9, 1.4]",
+          "type": "property"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 100 in [90, 140]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  },
+  {
+    "id": "osc-property-016",
+    "kind": "property-gravy_high",
+    "accession": "P41968",
+    "audit": {
+      "id": "osc-property-016",
+      "canonical_pass": true,
+      "canonical_results": {
+        "valid_aa-0": {
+          "passed": true,
+          "detail": "200 aa, all standard",
+          "type": "valid_aa"
+        },
+        "gravy_high": {
+          "passed": true,
+          "detail": "GRAVY 0.99 in [0.9, 1.4]",
+          "type": "property"
+        },
+        "length-2": {
+          "passed": true,
+          "detail": "length 200 in [190, 240]",
+          "type": "length"
+        }
+      },
+      "canonical_error": null,
+      "random_pass": 0,
+      "random_n": 100,
+      "random_error": null
+    }
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "id": "osc-family-016",
+  "track": "osc",
+  "family": "family",
+  "prefix": "DHFEKPGKDIRNHIVQRLCESKEDGQYGEVVSQIPNLDLNENISTGLKPC",
+  "target_length": [
+    92,
+    142
+  ],
+  "max_new_tokens": 92,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "family",
+      "pfam": "PF00096",
+      "name": "zf-C2H2",
+      "evalue": 1e-05,
+      "pfam_version": "39.0"
+    },
+    {
+      "type": "length",
+      "min": 92,
+      "max": 142
+    }
+  ],
+  "source": {
+    "uniprot": "Q96BR6",
+    "protein": "Zinc finger protein 669",
+    "organism": "Homo sapiens",
+    "first_public": "2006-05-02",
+    "note": "Pfam PF00096 (zf-C2H2) domain 'C2H2-type 1' at 189-211; prefix is the 50 aa immediately upstream of the domain; canonical is the real fragment [139:241] (full protein is 464 aa)",
+    "hmm_verified": true,
+    "hmm_evidence": "hmmscan Pfam 39.0: canonical E=3.81e-15 (validated 2026-12-08; envelope in note)"
+  },
+  "canonical_solution": "DHFEKPGKDIRNHIVQRLCESKEDGQYGEVVSQIPNLDLNENISTGLKPCECSICGKVFVRHSLLNRHILAHSGYKPYGEKQYKCEQCGKFFVSVPGVRRHM",
+  "version": "1.0"
+}

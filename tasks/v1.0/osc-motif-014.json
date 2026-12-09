@@ -1,0 +1,45 @@
+{
+  "id": "osc-motif-014",
+  "track": "osc",
+  "family": "motif",
+  "prefix": "SAETNLEALQKKLEELELDEQQRKRLEAFLTQKQKVGELKDDDFEKISEL",
+  "target_length": [
+    206,
+    256
+  ],
+  "max_new_tokens": 206,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "motif",
+      "pattern": "G.G..G",
+      "name": "gly_loop"
+    },
+    {
+      "type": "motif",
+      "pattern": "HRD",
+      "name": "hrd"
+    },
+    {
+      "type": "motif",
+      "pattern": "DFG",
+      "name": "dfg"
+    },
+    {
+      "type": "length",
+      "min": 206,
+      "max": 256
+    }
+  ],
+  "source": {
+    "uniprot": "Q02750",
+    "protein": "Dual specificity mitogen-activated protein kinase kinase 1 (MAP kinase kinase 1) (MAPKK 1) (MKK1) (EC 2.7.12.2) (ERK activator kinase 1) (MAPK/ERK kinase 1) (MEK 1)",
+    "organism": "Homo sapiens (Human)",
+    "first_public": "",
+    "note": "motif kinase at absolute positions [74, 187, 207] in the full protein (393 aa); prefix is the 50 aa immediately upstream of the first motif; canonical is the real fragment [24:240]"
+  },
+  "canonical_solution": "SAETNLEALQKKLEELELDEQQRKRLEAFLTQKQKVGELKDDDFEKISELGAGNGGVVFKVSHKPSGLVMARKLIHLEIKPAIRNQIIRELQVLHECNSPYIVGFYGAFYSDGEISICMEHMDGGSLDQVLKKAGRIPEQILGKVSIAVIKGLTYLREKHKIMHRDVKPSNILVNSRGEIKLCDFGVSGQLIDSMANSFVGTRSYMSPERLQGTHY",
+  "version": "1.0"
+}

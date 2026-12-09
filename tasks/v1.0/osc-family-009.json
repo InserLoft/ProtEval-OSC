@@ -1,0 +1,39 @@
+{
+  "id": "osc-family-009",
+  "track": "osc",
+  "family": "family",
+  "prefix": "TTLLRATPLLSGAGPTSLLQGLLRPLKAPALPRLCRGLAVEAKKTYVRDK",
+  "target_length": [
+    266,
+    316
+  ],
+  "max_new_tokens": 266,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "family",
+      "pfam": "PF00009",
+      "name": "GTP_EFTU",
+      "evalue": 1e-05,
+      "pfam_version": "39.0"
+    },
+    {
+      "type": "length",
+      "min": 266,
+      "max": 316
+    }
+  ],
+  "source": {
+    "uniprot": "P54835",
+    "protein": "Elongation factor Tu, mitochondrial",
+    "organism": "Canis lupus familiaris",
+    "first_public": "1996-10-01",
+    "note": "Pfam PF00009 (GTP_EFTU) domain 'tr-type G' at 53-249; prefix is the 50 aa immediately upstream of the domain; canonical is the real fragment [3:279] (full protein is 450 aa)",
+    "hmm_verified": true,
+    "hmm_evidence": "hmmscan Pfam 39.0: canonical E=5.56e-65 (validated 2026-12-08; envelope in note)"
+  },
+  "canonical_solution": "TTLLRATPLLSGAGPTSLLQGLLRPLKAPALPRLCRGLAVEAKKTYVRDKPHVNVGTIGHVDHGKTTLTAAITKILAEGGGAKFKKYEEIDNAPEERARGITINAAHVEYSTAARHYAHTDCPGHADYVKNMITGTAPLDGCILVVAANDGPMPQTREHLLLARQIGVEHVVVYVNKADAVQDPEMVELVELEIRELLTEFGYKGEETPVIIGSALCALEQRDPELGVKSVQKLLDAVDTYIPVPTRDLEKPFLLPVESIYSIPGRGTVVTGTLER",
+  "version": "1.0"
+}

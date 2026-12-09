@@ -1,0 +1,37 @@
+{
+  "id": "osc-property-004",
+  "track": "osc",
+  "family": "property",
+  "prefix": "MSETAPAAPAAPAPAEKTPVKKKARKSAGAAKRKASGPPVSELITKAVAA",
+  "target_length": [
+    209,
+    259
+  ],
+  "max_new_tokens": 209,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "property",
+      "property": "charge",
+      "min": 56.46,
+      "max": 60.46,
+      "name": "charge_high"
+    },
+    {
+      "type": "length",
+      "min": 209,
+      "max": 259
+    }
+  ],
+  "source": {
+    "uniprot": "P10412",
+    "protein": "Histone H1.4 (Histone H1b) (Histone H1s-4)",
+    "organism": "Homo sapiens (Human)",
+    "first_public": "",
+    "note": "property charge of canonical sequence is 58.46; target window [56.46, 60.46]"
+  },
+  "canonical_solution": "MSETAPAAPAAPAPAEKTPVKKKARKSAGAAKRKASGPPVSELITKAVAASKERSGVSLAALKKALAAAGYDVEKNNSRIKLGLKSLVSKGTLVQTKGTGASGSFKLNKKAASGEAKPKAKKAGAAKAKKPAGAAKKPKKATGAATPKKSAKKTPKKAKKPAAAAGAKKAKSPKKAKAAKPKKAPKSPAKAKAVKPKAAKPKTAKPKAAKPKKAAAKKK",
+  "version": "1.0"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "osc-property-016",
+  "track": "osc",
+  "family": "property",
+  "prefix": "MNASCCLPSVQPTLPNGSEHLQAPFFSNQSSSAFCEQVFIKPEVFLSLGI",
+  "target_length": [
+    190,
+    240
+  ],
+  "max_new_tokens": 190,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "property",
+      "property": "gravy",
+      "min": 0.9,
+      "max": 1.4,
+      "name": "gravy_high"
+    },
+    {
+      "type": "length",
+      "min": 190,
+      "max": 240
+    }
+  ],
+  "source": {
+    "uniprot": "P41968",
+    "protein": "Melanocortin receptor 3 (MC3-R)",
+    "organism": "Homo sapiens (Human)",
+    "first_public": "",
+    "note": "property gravy of canonical fragment is 0.99; target window [0.9, 1.4]; prefix gravy is 0.23 (far from window); canonical is the real fragment [0:200] (full protein is 323 aa, gravy 0.94)"
+  },
+  "canonical_solution": "MNASCCLPSVQPTLPNGSEHLQAPFFSNQSSSAFCEQVFIKPEVFLSLGIVSLLENILVILAVVRNGNLHSPMYFFLCSLAVADMLVSVSNALETIMIAIVHSDYLTFEDQFIQHMDNIFDSMICISLVASICNLLAIAVDRYVTIFYALRYHSIMTVRKALTLIVAIWVCCGVCGVVFIVYSESKMVIVCLITMFFAMM",
+  "version": "1.0"
+}

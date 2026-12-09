@@ -1,0 +1,19 @@
+# ProtEval OSC task data — License
+
+The ProtEval OSC task data (the task files under `tasks/`) is licensed under the
+**Creative Commons Attribution 4.0 International (CC BY 4.0)** license.
+
+You are free to share and adapt the task data, including for commercial use,
+as long as you give appropriate credit to ProtEval by Inserloft Research,
+provide a link to the license, and indicate if changes were made.
+
+- Human-readable deed: https://creativecommons.org/licenses/by/4.0/
+- Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution example: "ProtEval v1.0 task set, by Inserloft Research,
+licensed under CC BY 4.0."
+
+Note: the task data is derived in part from UniProt (CC BY 4.0) and Pfam
+(CC0) sources; see the task files for per-task provenance. The software
+(harness, checkers, scoring) is licensed separately under the MIT License —
+see `LICENSE`.

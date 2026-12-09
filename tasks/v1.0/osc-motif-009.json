@@ -1,0 +1,35 @@
+{
+  "id": "osc-motif-009",
+  "track": "osc",
+  "family": "motif",
+  "prefix": "MEKMTTLKSFESKGILTSTPIRGAGDGMETEEPPKSVEVTHGVQPINQHV",
+  "target_length": [
+    224,
+    274
+  ],
+  "max_new_tokens": 224,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "motif",
+      "pattern": "L.{6}L.{6}L.{6}L",
+      "name": "leuzip"
+    },
+    {
+      "type": "length",
+      "min": 224,
+      "max": 274
+    }
+  ],
+  "source": {
+    "uniprot": "Q6AYB8",
+    "protein": "Golgin-45 (Basic leucine zipper nuclear factor 1)",
+    "organism": "Rattus norvegicus (Rat)",
+    "first_public": "",
+    "note": "motif leuzip at [182]; prefix is the first 50 aa; canonical is the real sequence truncated 30 aa past the last motif (full protein is 400 aa)"
+  },
+  "canonical_solution": "MEKMTTLKSFESKGILTSTPIRGAGDGMETEEPPKSVEVTHGVQPINQHVLPSPRKKVPSDSPGVLQLGKILNEKTVEVEAVRIFVPKAAITHDIPTKSAKVKSLGHHREELHNQSEVVTDPRKELSEVKKVLEKLKNSERRLLQDKEGLSNQLRVQTEVNRELKKLLVASVGDDPQYHFERLAREKNQLILENEALGRNTAQLSEQLERMSIQCDVWRSKFLASRVMADELTN",
+  "version": "1.0"
+}

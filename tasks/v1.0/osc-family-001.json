@@ -1,0 +1,39 @@
+{
+  "id": "osc-family-001",
+  "track": "osc",
+  "family": "family",
+  "prefix": "MASLLDSVTVTRVFSLPIAASVSSSSAAPSVSRRRISPARFLEFRGLKSS",
+  "target_length": [
+    183,
+    233
+  ],
+  "max_new_tokens": 183,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "family",
+      "pfam": "PF00085",
+      "name": "Thioredoxin",
+      "evalue": 1e-05,
+      "pfam_version": "39.0"
+    },
+    {
+      "type": "length",
+      "min": 183,
+      "max": 233
+    }
+  ],
+  "source": {
+    "uniprot": "Q9SEU6",
+    "protein": "Thioredoxin M4, chloroplastic",
+    "organism": "Arabidopsis thaliana",
+    "first_public": "2000-12-01",
+    "note": "Pfam PF00085 (Thioredoxin) domain 'Thioredoxin' at 83-192; prefix is the first 50 aa, before the domain; canonical is the real sequence truncated 30 aa past the domain end (full protein is 193 aa)",
+    "hmm_verified": true,
+    "hmm_evidence": "hmmscan Pfam 39.0: canonical E=3.04e-35 (validated 2026-12-08; envelope in note)"
+  },
+  "canonical_solution": "MASLLDSVTVTRVFSLPIAASVSSSSAAPSVSRRRISPARFLEFRGLKSSRSLVTQSASLGANRRTRIARGGRIACEAQDTTAAAVEVPNLSDSEWQTKVLESDVPVLVEFWAPWCGPCRMIHPIVDQLAKDFAGKFKFYKINTDESPNTANRYGIRSVPTVIIFKGGEKKDSIIGAVPRETLEKTIERFLVE",
+  "version": "1.0"
+}

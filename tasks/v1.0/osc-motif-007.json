@@ -1,0 +1,35 @@
+{
+  "id": "osc-motif-007",
+  "track": "osc",
+  "family": "motif",
+  "prefix": "MASKYRGYYHDEASSAAGGGGGGGGGDGYRREKQVRKKRLTAQKRKEIKE",
+  "target_length": [
+    87,
+    137
+  ],
+  "max_new_tokens": 87,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "motif",
+      "pattern": "D.[DNS][^ILVFYW][DENSTG][DNQGHRK][^GP][LIVMC][DENQSTAGC]..[DE]",
+      "name": "efhand"
+    },
+    {
+      "type": "length",
+      "min": 87,
+      "max": 137
+    }
+  ],
+  "source": {
+    "uniprot": "Q338P8",
+    "protein": "Probable calcium-binding protein CML8 (Calmodulin-like protein 8)",
+    "organism": "Oryza sativa subsp. japonica (Rice)",
+    "first_public": "",
+    "note": "motif efhand at [55]; prefix is the first 50 aa; canonical is the real sequence truncated 30 aa past the last motif (full protein is 191 aa)"
+  },
+  "canonical_solution": "MASKYRGYYHDEASSAAGGGGGGGGGDGYRREKQVRKKRLTAQKRKEIKEAFDLFDTDGSGTIDPKELNVAMRALGFEMTPEQIHQMIAEVDKDGSG",
+  "version": "1.0"
+}

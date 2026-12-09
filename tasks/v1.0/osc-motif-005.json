@@ -1,0 +1,35 @@
+{
+  "id": "osc-motif-005",
+  "track": "osc",
+  "family": "motif",
+  "prefix": "MKNNTQPQSSFKKLCRKLSPKREDSAGEIQQHNSSNGEDKNRELEAVFSY",
+  "target_length": [
+    83,
+    133
+  ],
+  "max_new_tokens": 83,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "motif",
+      "pattern": "D.[DNS][^ILVFYW][DENSTG][DNQGHRK][^GP][LIVMC][DENQSTAGC]..[DE]",
+      "name": "efhand"
+    },
+    {
+      "type": "length",
+      "min": 83,
+      "max": 133
+    }
+  ],
+  "source": {
+    "uniprot": "Q9SRE6",
+    "protein": "Calcium-binding protein CML38 (Calmodulin-like protein 38)",
+    "organism": "Arabidopsis thaliana (Mouse-ear cress)",
+    "first_public": "",
+    "note": "motif efhand at [51]; prefix is the first 50 aa; canonical is the real sequence truncated 30 aa past the last motif (full protein is 177 aa)"
+  },
+  "canonical_solution": "MKNNTQPQSSFKKLCRKLSPKREDSAGEIQQHNSSNGEDKNRELEAVFSYMDANRDGRISPEELQKSFMTLGEQLSDEEAVAAVRLSDTDGDG",
+  "version": "1.0"
+}

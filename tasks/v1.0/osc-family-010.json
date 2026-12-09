@@ -1,0 +1,39 @@
+{
+  "id": "osc-family-010",
+  "track": "osc",
+  "family": "family",
+  "prefix": "PPPPPDDIPMFDDSPPPPPPPPVDYEDEEAAVVQYNDPYADGDPAWAPKN",
+  "target_length": [
+    102,
+    152
+  ],
+  "max_new_tokens": 102,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "family",
+      "pfam": "PF00018",
+      "name": "SH3_1",
+      "evalue": 1e-05,
+      "pfam_version": "39.0"
+    },
+    {
+      "type": "length",
+      "min": 102,
+      "max": 152
+    }
+  ],
+  "source": {
+    "uniprot": "Q8IZP0",
+    "protein": "Abl interactor 1",
+    "organism": "Homo sapiens",
+    "first_public": "2004-07-19",
+    "note": "Pfam PF00018 (SH3_1) domain 'SH3' at 446-505; prefix is the 50 aa immediately upstream of the domain; canonical is the real fragment [396:535] (full protein is 508 aa)",
+    "hmm_verified": true,
+    "hmm_evidence": "hmmscan Pfam 39.0: canonical E=1.28e-21 (validated 2026-12-08; envelope in note)"
+  },
+  "canonical_solution": "PPPPPDDIPMFDDSPPPPPPPPVDYEDEEAAVVQYNDPYADGDPAWAPKNYIEKVVAIYDYTKDKDDELSFMEGAIIYVIKKNDDGWYEGVCNRVTGLFPGNYVESIMHYTD",
+  "version": "1.0"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "osc-property-006",
+  "track": "osc",
+  "family": "property",
+  "prefix": "MEQALTGEAQSRWPRRGGSGAMAEAPGPSGESRGHSATQLPAEKTVGGPS",
+  "target_length": [
+    245,
+    295
+  ],
+  "max_new_tokens": 245,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "property",
+      "property": "pi",
+      "min": 11.27,
+      "max": 12.27,
+      "name": "pi_high"
+    },
+    {
+      "type": "length",
+      "min": 245,
+      "max": 295
+    }
+  ],
+  "source": {
+    "uniprot": "Q75WM6",
+    "protein": "Testis-specific H1 histone (Haploid germ cell-specific nuclear protein 1) (Histone H1.7) (Histone H1t2)",
+    "organism": "Homo sapiens (Human)",
+    "first_public": "",
+    "note": "property pi of canonical sequence is 11.77; target window [11.27, 12.27]"
+  },
+  "canonical_solution": "MEQALTGEAQSRWPRRGGSGAMAEAPGPSGESRGHSATQLPAEKTVGGPSRGCSSSVLRVSQLVLQAISTHKGLTLAALKKELRNAGYEVRRKSGRHEAPRGQAKATLLRVSGSDAAGYFRVWKVPKPRRKPGRARQEEGTRAPWRTPAAPRSSRRRRQPLRKAARKAREVWRRNARAKAKANARARRTRRARPRAKEPPCARAKEEAGATAADEGRGQAVKEDTTPRSGKDKRRSSKPREEKQEPKKPAQRTIQ",
+  "version": "1.0"
+}

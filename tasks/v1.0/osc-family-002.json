@@ -1,0 +1,39 @@
+{
+  "id": "osc-family-002",
+  "track": "osc",
+  "family": "family",
+  "prefix": "MGCVFCKKLEPAPKEDVGLEGDFRSQGAEERYYPDPTQGRSSSISPQPIS",
+  "target_length": [
+    249,
+    299
+  ],
+  "max_new_tokens": 249,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "family",
+      "pfam": "PF00017",
+      "name": "SH2",
+      "evalue": 1e-05,
+      "pfam_version": "39.0"
+    },
+    {
+      "type": "length",
+      "min": 249,
+      "max": 299
+    }
+  ],
+  "source": {
+    "uniprot": "Q6P6U0",
+    "protein": "Tyrosine-protein kinase Fgr",
+    "organism": "Rattus norvegicus",
+    "first_public": "2011-10-19",
+    "note": "Pfam PF00017 (SH2) domain 'SH2' at 132-229; prefix is the first 50 aa, before the domain; canonical is the real sequence truncated 30 aa past the domain end (full protein is 517 aa)",
+    "hmm_verified": true,
+    "hmm_evidence": "hmmscan Pfam 39.0: canonical E=2.65e-33 (validated 2026-12-08; envelope in note)"
+  },
+  "canonical_solution": "MGCVFCKKLEPAPKEDVGLEGDFRSQGAEERYYPDPTQGRSSSISPQPISPAFLNVGNIRSVSGTGVTIFVALYDYEARTGDDLTFTKGEKFHILNNTEYDWWEARSLSSGRTGYVPSNYVAPVDSIQAEEWYFGKISRKDAERQLLSDGNPQGAFLIRESETTKGAYSLSIRDWDQNRGDHIKHYKIRKLDMGGYYITTRAQFESVQDLVRHYMEVNDGLCYLLTAPCMVMKPQTLGLAKDAWEIDRNSIALDRRLGT",
+  "version": "1.0"
+}

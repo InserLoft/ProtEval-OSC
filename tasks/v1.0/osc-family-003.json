@@ -1,0 +1,39 @@
+{
+  "id": "osc-family-003",
+  "track": "osc",
+  "family": "family",
+  "prefix": "MESHFNWYGVPRLQKASDACPRESCSSALPEAREGANVHFPPHPVPREHF",
+  "target_length": [
+    190,
+    240
+  ],
+  "max_new_tokens": 190,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "family",
+      "pfam": "PF00010",
+      "name": "HLH",
+      "evalue": 1e-05,
+      "pfam_version": "39.0"
+    },
+    {
+      "type": "length",
+      "min": 190,
+      "max": 240
+    }
+  ],
+  "source": {
+    "uniprot": "P19360",
+    "protein": "Achaete-scute homolog 2",
+    "organism": "Rattus norvegicus",
+    "first_public": "1990-11-01",
+    "note": "Pfam PF00010 (HLH) domain 'bHLH' at 118-170; prefix is the first 50 aa, before the domain; canonical is the real sequence truncated 30 aa past the domain end (full protein is 260 aa)",
+    "hmm_verified": true,
+    "hmm_evidence": "hmmscan Pfam 39.0: canonical E=1.75e-23 (validated 2026-12-08; envelope in note)"
+  },
+  "canonical_solution": "MESHFNWYGVPRLQKASDACPRESCSSALPEAREGANVHFPPHPVPREHFSCGAPKPVAGAPALNASLMDGGALPRLVPTSSGVAGACTARRRPPSPELLRCSRRRRSGATEASSSSAAVARRNERERNRVKLVNLGFQALRQHVPHGGANKKLSKVETLRSAVEYIRALQRLLAEHDAVRAALSGGLLTPATRPSDVCT",
+  "version": "1.0"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "osc-family-008",
+  "track": "osc",
+  "family": "family",
+  "prefix": "ALMRPLKSLTNVNAQFQRGMAACQTLFTILDSEQEKDEGKRVIERATGDV",
+  "target_length": [
+    280,
+    330
+  ],
+  "max_new_tokens": 280,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "family",
+      "pfam": "PF00005",
+      "name": "ABC_tran",
+      "evalue": 1e-05,
+      "pfam_version": "39.0"
+    },
+    {
+      "type": "length",
+      "min": 280,
+      "max": 330
+    }
+  ],
+  "source": {
+    "uniprot": "P60752",
+    "protein": "ATP-dependent lipid A-core flippase",
+    "organism": "Escherichia coli (strain K12)",
+    "first_public": "2004-04-13",
+    "note": "Pfam PF00005 (ABC_tran) domain 'ABC transporter' at 342-578; prefix is the 50 aa immediately upstream of the domain; canonical is the real fragment [292:608] (full protein is 582 aa)",
+    "hmm_verified": true,
+    "hmm_evidence": "hmmscan Pfam 39.0: canonical E=1.01e-40 (validated 2026-12-08; envelope in note)"
+  },
+  "canonical_solution": "ALMRPLKSLTNVNAQFQRGMAACQTLFTILDSEQEKDEGKRVIERATGDVEFRNVTFTYPGRDVPALRNINLKIPAGKTVALVGRSGSGKSTIASLITRFYDIDEGEILMDGHDLREYTLASLRNQVALVSQNVHLFNDTVANNIAYARTEQYSREQIEEAARMAYAMDFINKMDNGLDTVIGENGVLLSGGQRQRIAIARALLRDSPILILDEATSALDTESERAIQAALDELQKNRTSLVIAHRLSTIEKADEIVVVEDGVIVERGTHNDLLEHRGVYAQLHKMQFGQ",
+  "version": "1.0"
+}

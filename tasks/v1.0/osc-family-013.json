@@ -1,0 +1,39 @@
+{
+  "id": "osc-family-013",
+  "track": "osc",
+  "family": "family",
+  "prefix": "QRGLSHSLIERYDGRGQVDEGINFQDFVRTTQQTLSLFVEATLETSRTSQ",
+  "target_length": [
+    162,
+    212
+  ],
+  "max_new_tokens": 162,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "family",
+      "pfam": "PF00015",
+      "name": "MCPsignal",
+      "evalue": 1e-05,
+      "pfam_version": "39.0"
+    },
+    {
+      "type": "length",
+      "min": 162,
+      "max": 212
+    }
+  ],
+  "source": {
+    "uniprot": "Q9I6V2",
+    "protein": "Methyl-accepting chemotaxis protein McpA",
+    "organism": "Pseudomonas aeruginosa (strain ATCC 15692 / DSM 22644 / CIP 104116 / JCM 14847 / LMG 12228 / 1C / PRS 101 / PAO1)",
+    "first_public": "2022-02-23",
+    "note": "Pfam PF00015 (MCPsignal) domain 'Methyl-accepting transducer' at 173-265; prefix is the 50 aa immediately upstream of the domain; canonical is the real fragment [123:295] (full protein is 390 aa)",
+    "hmm_verified": true,
+    "hmm_evidence": "hmmscan Pfam 39.0: canonical E=1.21e-32 (validated 2026-12-08; envelope in note)"
+  },
+  "canonical_solution": "QRGLSHSLIERYDGRGQVDEGINFQDFVRTTQQTLSLFVEATLETSRTSQQLVERMDQVRLKITEILQSTQDMDAIAKQTNLLALNAAIEAARAGESGRGFAVVADEVRALSTRSTEFSAAIRKHVDVVHHEIQDAESAISQLADKDMSFALDSKHKIQGMLDDLEAMNRHT",
+  "version": "1.0"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "osc-family-015",
+  "track": "osc",
+  "family": "family",
+  "prefix": "LPLHLLLLLLLSAAVCRAEAGLETESPVRTLQVETLVEPPEPCAEPAAFG",
+  "target_length": [
+    157,
+    207
+  ],
+  "max_new_tokens": 157,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "family",
+      "pfam": "PF00254",
+      "name": "FKBP",
+      "evalue": 1e-05,
+      "pfam_version": "39.0"
+    },
+    {
+      "type": "length",
+      "min": 157,
+      "max": 207
+    }
+  ],
+  "source": {
+    "uniprot": "Q9NYL4",
+    "protein": "Peptidyl-prolyl cis-trans isomerase FKBP11",
+    "organism": "Homo sapiens",
+    "first_public": "2002-09-19",
+    "note": "Pfam PF00254 (FKBP) domain 'PPIase FKBP-type' at 57-144; prefix is the 50 aa immediately upstream of the domain; canonical is the real fragment [7:174] (full protein is 201 aa)",
+    "hmm_verified": true,
+    "hmm_evidence": "hmmscan Pfam 39.0: canonical E=1.12e-30 (validated 2026-12-08; envelope in note)"
+  },
+  "canonical_solution": "LPLHLLLLLLLSAAVCRAEAGLETESPVRTLQVETLVEPPEPCAEPAAFGDTLHIHYTGSLVDGRIIDTSLTRDPLVIELGQKQVIPGLEQSLLDMCVGEKRRAIIPSHLAYGKRGFPPSVPADAVVQYDVELIALIRANYWLKLVKGILPLVGMAMVPALLGLIGY",
+  "version": "1.0"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "osc-property-014",
+  "track": "osc",
+  "family": "property",
+  "prefix": "GGSLGLMFCLIALSTDFWFEAVGPTHSAHSGLWPTGHGDIISGYIHVTQT",
+  "target_length": [
+    90,
+    140
+  ],
+  "max_new_tokens": 90,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "property",
+      "property": "gravy",
+      "min": 0.9,
+      "max": 1.4,
+      "name": "gravy_high"
+    },
+    {
+      "type": "length",
+      "min": 90,
+      "max": 140
+    }
+  ],
+  "source": {
+    "uniprot": "Q16617",
+    "protein": "Protein NKG7 (G-CSF-induced gene 1 protein) (GIG-1 protein) (Granule membrane protein of 17 kDa) (GMP-17) (Natural killer cell protein 7) (p15-TIA-1)",
+    "organism": "Homo sapiens (Human)",
+    "first_public": "",
+    "note": "property gravy of canonical fragment is 1.01; target window [0.9, 1.4]; prefix gravy is 0.40 (far from window); canonical is the real fragment [10:110] (full protein is 165 aa, gravy 0.70)"
+  },
+  "canonical_solution": "GGSLGLMFCLIALSTDFWFEAVGPTHSAHSGLWPTGHGDIISGYIHVTQTFSIMAVLWALVSVSFLVLSCFPSLFPPGHGPLVSTTAAFAAAISMVVAMA",
+  "version": "1.0"
+}

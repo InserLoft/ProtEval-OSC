@@ -1,0 +1,37 @@
+{
+  "id": "osc-property-010",
+  "track": "osc",
+  "family": "property",
+  "prefix": "MLCCMRRTKQVEKNDEDQKIEQDGVKPEDKAHKAATKIQASFRGHITRKK",
+  "target_length": [
+    217,
+    267
+  ],
+  "max_new_tokens": 217,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "property",
+      "property": "pi",
+      "min": 4.13,
+      "max": 5.13,
+      "name": "pi_low"
+    },
+    {
+      "type": "length",
+      "min": 217,
+      "max": 267
+    }
+  ],
+  "source": {
+    "uniprot": "P06837",
+    "protein": "Neuromodulin (Axonal membrane protein GAP-43) (Calmodulin-binding protein P-57) (Growth-associated protein 43)",
+    "organism": "Mus musculus (Mouse)",
+    "first_public": "",
+    "note": "property pi of canonical sequence is 4.63; target window [4.13, 5.13]"
+  },
+  "canonical_solution": "MLCCMRRTKQVEKNDEDQKIEQDGVKPEDKAHKAATKIQASFRGHITRKKLKGEKKGDAPAAEAEAKEKDDAPVADGVEKKEGDGSATTDAAPATSPKAEEPSKAGDAPSEEKKGEGDAAPSEEKAGSAETESAAKATTDNSPSSKAEDGPAKEEPKQADVPAAVTDAAATTPAAEDAATKAAQPPTETAESSQAEEEKDAVDEAKPKESARQDEGKEDPEADQEHA",
+  "version": "1.0"
+}

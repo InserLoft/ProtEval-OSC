@@ -1,0 +1,39 @@
+{
+  "id": "osc-family-007",
+  "track": "osc",
+  "family": "family",
+  "prefix": "SQAVCLAGLWGGACLLSLSLLCTLFLLSVACFLLLYMSSSDQDLLPVDQK",
+  "target_length": [
+    261,
+    311
+  ],
+  "max_new_tokens": 261,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "family",
+      "pfam": "PF00106",
+      "name": "adh_short",
+      "evalue": 1e-05,
+      "pfam_version": "39.0"
+    },
+    {
+      "type": "length",
+      "min": 261,
+      "max": 311
+    }
+  ],
+  "source": {
+    "uniprot": "P51658",
+    "protein": "Estradiol 17-beta-dehydrogenase 2",
+    "organism": "Mus musculus",
+    "first_public": "1996-10-01",
+    "note": "Pfam PF00106 (adh_short) hmmscan envelope 84-275 (E=5.2e-51); prefix is the 50 aa immediately upstream of the envelope; canonical is the real fragment [34:305] (full protein is 381 aa)",
+    "hmm_verified": true,
+    "hmm_evidence": "hmmscan Pfam 39.0: canonical E=2.15e-51 (validated 2026-12-08; envelope in note)"
+  },
+  "canonical_solution": "SQAVCLAGLWGGACLLSLSLLCTLFLLSVACFLLLYMSSSDQDLLPVDQKAVLVTGADSGFGHGLAKHLDKLGFTVFAGVLDKEGPGAEELRKHCSERLSVLQMDVTKPEQIKDAHSKVTEKIQDKGLWAVVNNAGVFHLPIDGELIPMSIYRKCMAVNFFGTVEVTKAFLPLLRKSKGRLVNVSSMGGTVPLQMTSAYAATKAALTMFSTIIRQELDKWGVKVVTIKPGGFKTNITGSQDIWDKMEKEILDHFSKDIQENYGQDYVHTQK",
+  "version": "1.0"
+}

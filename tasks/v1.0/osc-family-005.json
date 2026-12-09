@@ -1,0 +1,39 @@
+{
+  "id": "osc-family-005",
+  "track": "osc",
+  "family": "family",
+  "prefix": "VESGCQTESSKEGEEGQPRQLTPFEKLTQDMSQDEKVVREITLGKRIGFY",
+  "target_length": [
+    321,
+    371
+  ],
+  "max_new_tokens": 321,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "family",
+      "pfam": "PF00069",
+      "name": "Pkinase",
+      "evalue": 1e-05,
+      "pfam_version": "39.0"
+    },
+    {
+      "type": "length",
+      "min": 321,
+      "max": 371
+    }
+  ],
+  "source": {
+    "uniprot": "Q8IY84",
+    "protein": "Serine/threonine-protein kinase NIM1",
+    "organism": "Homo sapiens",
+    "first_public": "2006-07-25",
+    "note": "Pfam PF00069 (Pkinase) domain 'Protein kinase' at 74-325; prefix is the 50 aa immediately upstream of the domain; canonical is the real fragment [24:355] (full protein is 436 aa)",
+    "hmm_verified": true,
+    "hmm_evidence": "hmmscan Pfam 39.0: canonical E=2.91e-76 (validated 2026-12-08; envelope in note)"
+  },
+  "canonical_solution": "VESGCQTESSKEGEEGQPRQLTPFEKLTQDMSQDEKVVREITLGKRIGFYRIRGEIGSGNFSQVKLGIHSLTKEKVAIKILDKTKLDQKTQRLLSREISSMEKLHHPNIIRLYEVVETLSKLHLVMEYAGGGELFGKISTEGKLSEPESKLIFSQIVSAVKHMHENQIIHRDLKAENVFYTSNTCVKVGDFGFSTVSKKGEMLNTFCGSPPYAAPELFRDEHYIGIYVDIWALGVLLYFMVTGTMPFRAETVAKLKKSILEGTYSVPPHVSEPCHRLIRGVLQQIPTERYGIDCIMNDEWMQGVPYPTPLEPFQLDPKHLSETSTLKEEEN",
+  "version": "1.0"
+}

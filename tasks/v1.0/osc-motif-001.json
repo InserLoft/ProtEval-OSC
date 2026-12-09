@@ -1,0 +1,35 @@
+{
+  "id": "osc-motif-001",
+  "track": "osc",
+  "family": "motif",
+  "prefix": "MSGHPGSWEMNSVAFEDVAVNFTQEEWALLDPSQKNLYRDVMQETFRNLA",
+  "target_length": [
+    164,
+    214
+  ],
+  "max_new_tokens": 164,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "motif",
+      "pattern": "C.{2}C.{12}H.{3}H",
+      "name": "c2h2"
+    },
+    {
+      "type": "length",
+      "min": 164,
+      "max": 214
+    }
+  ],
+  "source": {
+    "uniprot": "Q15973",
+    "protein": "Zinc finger protein 124 (Zinc finger protein HZF-16)",
+    "organism": "Homo sapiens (Human)",
+    "first_public": "",
+    "note": "motif c2h2 at [123]; prefix is the first 50 aa; canonical is the real sequence truncated 30 aa past the last motif (full protein is 351 aa)"
+  },
+  "canonical_solution": "MSGHPGSWEMNSVAFEDVAVNFTQEEWALLDPSQKNLYRDVMQETFRNLASIGNKGEDQSIEDQYKNSSRNLRHIISHSGNNPYGCEECGKKPCTCKQCQKTSLSVTRVHRDTVMHTGNGHYGCTICEKVFNIPSSFQIHQRNHTGEKPYECMECGKALGFSRSLNRHKRIHTG",
+  "version": "1.0"
+}

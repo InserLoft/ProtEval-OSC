@@ -1,0 +1,39 @@
+{
+  "id": "osc-family-012",
+  "track": "osc",
+  "family": "family",
+  "prefix": "MNEIVDNGTAVKFDDIAGQELAKQALQEIVILPSLRPELFTGLRAPARGL",
+  "target_length": [
+    199,
+    249
+  ],
+  "max_new_tokens": 199,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "family",
+      "pfam": "PF00004",
+      "name": "AAA",
+      "evalue": 1e-05,
+      "pfam_version": "39.0"
+    },
+    {
+      "type": "length",
+      "min": 199,
+      "max": 249
+    }
+  ],
+  "source": {
+    "uniprot": "B2RYN7",
+    "protein": "Spastin",
+    "organism": "Rattus norvegicus",
+    "first_public": "2009-03-24",
+    "note": "Pfam PF00004 (AAA) hmmscan envelope 343-472 (E=1.4e-43); prefix is the 50 aa immediately upstream of the envelope; canonical is the real fragment [293:502] (full protein is 581 aa)",
+    "hmm_verified": true,
+    "hmm_evidence": "hmmscan Pfam 39.0: canonical E=2.52e-44 (validated 2026-12-08; envelope in note)"
+  },
+  "canonical_solution": "MNEIVDNGTAVKFDDIAGQELAKQALQEIVILPSLRPELFTGLRAPARGLLLFGPPGNGKTMLAKAVAAESNATFFNISAASLTSKYVGEGEKLVRALFAVARELQPSIIFIDEVDSLLCERREGEHDASRRLKTEFLIEFDGVQSAGDDRVLVMGATNRPQELDEAVLRRFIKRVYVSLPNEETRLLLLKNLLCKQGSPLTQKELAQL",
+  "version": "1.0"
+}

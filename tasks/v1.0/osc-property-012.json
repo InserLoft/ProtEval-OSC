@@ -1,0 +1,37 @@
+{
+  "id": "osc-property-012",
+  "track": "osc",
+  "family": "property",
+  "prefix": "MSESKSGPEYASFFAVMGASAAMVFSALGAAYGTAKSGTGIAAMSVMRPE",
+  "target_length": [
+    145,
+    195
+  ],
+  "max_new_tokens": 145,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "property",
+      "property": "gravy",
+      "min": 0.74,
+      "max": 1.34,
+      "name": "gravy_high"
+    },
+    {
+      "type": "length",
+      "min": 145,
+      "max": 195
+    }
+  ],
+  "source": {
+    "uniprot": "P27449",
+    "protein": "V-type proton ATPase 16 kDa proteolipid subunit c (V-ATPase 16 kDa proteolipid subunit c) (Vacuolar proton pump 16 kDa proteolipid subunit c)",
+    "organism": "Homo sapiens (Human)",
+    "first_public": "",
+    "note": "property gravy of canonical sequence is 1.04; target window [0.74, 1.34]"
+  },
+  "canonical_solution": "MSESKSGPEYASFFAVMGASAAMVFSALGAAYGTAKSGTGIAAMSVMRPEQIMKSIIPVVMAGIIAIYGLVVAVLIANSLNDDISLYKSFLQLGAGLSVGLSGLAAGFAIGIVGDAGVRGTAQQPRLFVGMILILIFAEVLGLYGLIVALILSTK",
+  "version": "1.0"
+}

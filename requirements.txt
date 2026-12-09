@@ -1,0 +1,12 @@
+# ProtEval harness dependencies — pinned versions, verified 2026-12-08.
+# Python 3.12, CPU-only machine.
+#
+# Install CPU torch first (the plain `torch` wheel from PyPI is CUDA):
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+# Then:
+#   pip install -r requirements.txt
+torch==2.15.0
+transformers==5.27.0
+biopython==1.88
+pyhmmer==0.12.3
+numpy==2.5.5

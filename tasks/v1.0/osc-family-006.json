@@ -1,0 +1,39 @@
+{
+  "id": "osc-family-006",
+  "track": "osc",
+  "family": "family",
+  "prefix": "TSSEEVVEVTVVKAPEAGGGKLSRRKIRKKDAGVDGLVKWERFLPKIALR",
+  "target_length": [
+    188,
+    238
+  ],
+  "max_new_tokens": 188,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "family",
+      "pfam": "PF00072",
+      "name": "Response_reg",
+      "evalue": 1e-05,
+      "pfam_version": "39.0"
+    },
+    {
+      "type": "length",
+      "min": 188,
+      "max": 238
+    }
+  ],
+  "source": {
+    "uniprot": "Q6LA42",
+    "protein": "Two-component response regulator-like APRR5",
+    "organism": "Arabidopsis thaliana",
+    "first_public": "2004-09-27",
+    "note": "Pfam PF00072 (Response_reg) domain 'Response regulatory' at 51-169; prefix is the 50 aa immediately upstream of the domain; canonical is the real fragment [1:199] (full protein is 558 aa)",
+    "hmm_verified": true,
+    "hmm_evidence": "hmmscan Pfam 39.0: canonical E=3.94e-27 (validated 2026-12-08; envelope in note)"
+  },
+  "canonical_solution": "TSSEEVVEVTVVKAPEAGGGKLSRRKIRKKDAGVDGLVKWERFLPKIALRVLLVEADDSTRQIIAALLRKCSYRVAAVPDGLKAWEMLKGKPESVDLILTEVDLPSISGYALLTLIMEHDICKNIPVIMMSTQDSVNTVYKCMLKGAADYLVKPLRRNELRNLWQHVWRRQTSLAPDSFPWNESVGQQKAEGASANNS",
+  "version": "1.0"
+}

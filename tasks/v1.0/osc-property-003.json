@@ -1,0 +1,37 @@
+{
+  "id": "osc-property-003",
+  "track": "osc",
+  "family": "property",
+  "prefix": "MAPKKSTTKTTSKGKKPATSKGKEKSTSKAAIKKTTAKKEEASSKSYREL",
+  "target_length": [
+    248,
+    298
+  ],
+  "max_new_tokens": 248,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "property",
+      "property": "charge",
+      "min": 39.47,
+      "max": 43.47,
+      "name": "charge_high"
+    },
+    {
+      "type": "length",
+      "min": 248,
+      "max": 298
+    }
+  ],
+  "source": {
+    "uniprot": "P53551",
+    "protein": "Histone H1",
+    "organism": "Saccharomyces cerevisiae (strain ATCC 204508 / S288c) (Baker's yeast)",
+    "first_public": "",
+    "note": "property charge of canonical sequence is 41.47; target window [39.47, 43.47]"
+  },
+  "canonical_solution": "MAPKKSTTKTTSKGKKPATSKGKEKSTSKAAIKKTTAKKEEASSKSYRELIIEGLTALKERKGSSRPALKKFIKENYPIVGSASNFDLYFNNAIKKGVEAGDFEQPKGPAGAVKLAKKKSPEVKKEKEVSPKPKQAATSVSATASKAKAASTKLAPKKVVKKKSPTVTAKKASSPSSLTYKEMILKSMPQLNDGKGSSRIVLKKYVKDTFSSKLKTSSNFDYLFNSAIKKCVENGELVQPKGPSGIIKLNKKKVKLST",
+  "version": "1.0"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "osc-family-014",
+  "track": "osc",
+  "family": "family",
+  "prefix": "QPPAAPPAAPALSAAETKPGTTGSGAGSGGPGGLTSAAPAGGDKKVIATK",
+  "target_length": [
+    140,
+    190
+  ],
+  "max_new_tokens": 140,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "family",
+      "pfam": "PF00313",
+      "name": "CSD",
+      "evalue": 1e-05,
+      "pfam_version": "39.0"
+    },
+    {
+      "type": "length",
+      "min": 140,
+      "max": 190
+    }
+  ],
+  "source": {
+    "uniprot": "Q28618",
+    "protein": "Y-box-binding protein 1",
+    "organism": "Oryctolagus cuniculus",
+    "first_public": "2006-03-21",
+    "note": "Pfam PF00313 (CSD) domain 'CSD' at 58-128; prefix is the 50 aa immediately upstream of the domain; canonical is the real fragment [8:158] (full protein is 324 aa)",
+    "hmm_verified": true,
+    "hmm_evidence": "hmmscan Pfam 39.0: canonical E=9.82e-30 (validated 2026-12-08; envelope in note)"
+  },
+  "canonical_solution": "QPPAAPPAAPALSAAETKPGTTGSGAGSGGPGGLTSAAPAGGDKKVIATKVLGTVKWFNVRNGYGFINRNDTKEDVFVHQTAIKKNNPRKYLRSVGDGETVEFDVVEGEKGAEAANVTGPGGVPVQGSKYAADRNHYRRYPRRRGPPRNY",
+  "version": "1.0"
+}

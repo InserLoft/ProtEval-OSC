@@ -1,0 +1,39 @@
+{
+  "id": "osc-family-011",
+  "track": "osc",
+  "family": "family",
+  "prefix": "DRLMKTIKEHKLKNYIKESVKLFNKGLTKKSYLGSEFDNVELKDLANVLS",
+  "target_length": [
+    352,
+    402
+  ],
+  "max_new_tokens": 352,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "family",
+      "pfam": "PF00026",
+      "name": "Asp",
+      "evalue": 1e-05,
+      "pfam_version": "39.0"
+    },
+    {
+      "type": "length",
+      "min": 352,
+      "max": 402
+    }
+  ],
+  "source": {
+    "uniprot": "Q8IM15",
+    "protein": "Plasmepsin III",
+    "organism": "Plasmodium falciparum (isolate 3D7)",
+    "first_public": "2021-09-29",
+    "note": "Pfam PF00026 (Asp) domain 'Peptidase A1' at 139-446; prefix is the 50 aa immediately upstream of the domain; canonical is the real fragment [89:476] (full protein is 451 aa)",
+    "hmm_verified": true,
+    "hmm_evidence": "hmmscan Pfam 39.0: canonical E=1.74e-65 (validated 2026-12-08; envelope in note)"
+  },
+  "canonical_solution": "DRLMKTIKEHKLKNYIKESVKLFNKGLTKKSYLGSEFDNVELKDLANVLSFGEAKLGDNGQKFNFLFHTASSNVWVPSIKCTSESCESKNHYDSSKSKTYEKDDTPVKLTSKAGTISGIFSKDLVTIGKLSVPYKFIEMTEIVGFEPFYSESDVDGVFGLGWKDLSIGSIDPYIVELKTQNKIEQAVYSIYLPPENKNKGYLTIGGIEERFFDGPLNYEKLNHDLMWQVDLDVHFGNVSSKKANVILDSATSVITVPTEFFNQFVESASVFKVPFLSLYVTTCGNTKLPTLEYRSPNKVYTLEPKQYLEPLENIFSALCMLNIVPIDLEKNTFVLGDPFMRKYFTVYDYDNHTVGFALAKNL",
+  "version": "1.0"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "osc-family-004",
+  "track": "osc",
+  "family": "family",
+  "prefix": "MADDIDIEAMLEAPYKKDENKLSSANGHEERSKKRKKSKSRSRSHERKRS",
+  "target_length": [
+    250,
+    300
+  ],
+  "max_new_tokens": 250,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "family",
+      "pfam": "PF00076",
+      "name": "RRM_1",
+      "evalue": 1e-05,
+      "pfam_version": "39.0"
+    },
+    {
+      "type": "length",
+      "min": 250,
+      "max": 300
+    }
+  ],
+  "source": {
+    "uniprot": "Q14498",
+    "protein": "RNA-binding protein 39",
+    "organism": "Homo sapiens",
+    "first_public": "2003-02-01",
+    "note": "Pfam PF00076 (RRM_1) domain 'RRM 1' at 153-230; prefix is the first 50 aa, before the domain; canonical is the real sequence truncated 30 aa past the domain end (full protein is 530 aa)",
+    "hmm_verified": true,
+    "hmm_evidence": "hmmscan Pfam 39.0: canonical E=3.13e-16 (validated 2026-12-08; envelope in note)"
+  },
+  "canonical_solution": "MADDIDIEAMLEAPYKKDENKLSSANGHEERSKKRKKSKSRSRSHERKRSKSKERKRSRDRERKKSKSRERKRSRSKERRRSRSRSRDRRFRGRYRSPYSGPKFNSAIRGKIGLPHSIKLSRRRSRSKSPFRKDKSPVREPIDNLTPEERDARTVFCMQLAARIRPRDLEEFFSTVGKVRDVRMISDRNSRRSKGIAYVEFVDVSSVPLAIGLTGQRVLGVPIIVQASQAEKNRAAAMANNLQKGSAGPMRLYVGSLHFN",
+  "version": "1.0"
+}

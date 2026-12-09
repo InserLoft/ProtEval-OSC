@@ -1,0 +1,37 @@
+{
+  "id": "osc-property-002",
+  "track": "osc",
+  "family": "property",
+  "prefix": "MPEPAKFAPAPKKGSKKAVTKAQKKDGKKRKRSRKESYSIYVYKVLKRVH",
+  "target_length": [
+    183,
+    233
+  ],
+  "max_new_tokens": 183,
+  "checks": [
+    {
+      "type": "valid_aa"
+    },
+    {
+      "type": "property",
+      "property": "charge",
+      "min": 27.84,
+      "max": 31.84,
+      "name": "charge_high"
+    },
+    {
+      "type": "length",
+      "min": 183,
+      "max": 233
+    }
+  ],
+  "source": {
+    "uniprot": "Q6DN03",
+    "protein": "Putative histone H2B type 2-C (H2B-clustered histone 20 pseudogene) (Histone H2B.t) (H2B/t)",
+    "organism": "Homo sapiens (Human)",
+    "first_public": "",
+    "note": "property charge of canonical sequence is 29.84; target window [27.84, 31.84]"
+  },
+  "canonical_solution": "MPEPAKFAPAPKKGSKKAVTKAQKKDGKKRKRSRKESYSIYVYKVLKRVHPDTGIWCKAMGIMNSFLNDIFERIAGEASRLAHYNKRSTITSRRSRRPCACCCPASWPSTPCPRAPRRSPSTPAPSESLPGPGARSLPPSLPPRVAGCFVSKGSFQGHLTTSVKESFLCCQSQLMFLASRLVNFRRAHNTKHR",
+  "version": "1.0"
+}
