@@ -98,12 +98,84 @@ def load_model(path: str, dtype: str = "float32",
     return model, tokenizer, info
 
 
+_PROTEIN_AA = "ACDEFGHIKLMNPQRSTVWY"
+
+
+def _char_tokenizer_maps(tokenizer):
+    """(char->id, id->char) for char-level protein tokenizers, else (None, None).
+
+    Some small protein tokenizers (RITA-L) are a Unigram model whose only
+    real vocabulary is the added tokens, one per amino acid. Their encode
+    path is nondeterministic across processes: the same 50-aa prefix gave
+    max id 19, 23 and 26 in three fresh processes (measured 2026-12-09).
+    That makes results neither reproducible nor correct — a residue can
+    silently map to the wrong amino acid — and id 26 (Z) crashes the
+    26-row embedding. Building the ids in Python from the tokenizer's
+    own fixed added-vocab map is deterministic and correct.
+    Only the 20 standard amino acids are mapped; anything else becomes
+    <unk> (id 0), never an out-of-range id.
+    """
+    try:
+        added = tokenizer.get_added_vocab()
+    except Exception:
+        return None, None
+    if not added or not all(c in added for c in _PROTEIN_AA):
+        return None, None
+    try:
+        if len(tokenizer) > 64:
+            return None, None
+    except Exception:
+        return None, None
+    char_to_id = {c: added[c] for c in _PROTEIN_AA}
+    id_to_char = {v: k for k, v in char_to_id.items()}
+    return char_to_id, id_to_char
+
+
+def _embedding_vocab(model):
+    """Row count of the model's embedding table, or None if unknown."""
+    try:
+        return model.get_input_embeddings().num_embeddings
+    except Exception:
+        return None
+
+
+def _encode_prefix(model, tokenizer, prefix: str):
+    """Tokenize a prefix -> (inputs dict, decode function for new ids).
+
+    Char-level protein tokenizers are encoded deterministically in Python
+    (see _char_tokenizer_maps); everything else uses the tokenizer, with
+    any id outside the embedding table replaced by <unk> (id 0) so the
+    forward pass can never crash on an out-of-range id.
+    """
+    char_to_id, id_to_char = _char_tokenizer_maps(tokenizer)
+    if char_to_id is not None:
+        added = tokenizer.get_added_vocab()
+        eos_id = added.get("<EOS>")
+        if eos_id is None:
+            eos_id = getattr(model.config, "eos_token_id", None)
+        ids = [char_to_id.get(c, 0) for c in prefix]
+        if eos_id is not None:
+            ids.append(eos_id)
+        inputs = {"input_ids": torch.tensor([ids], dtype=torch.long)}
+        decode = lambda seq: "".join(
+            id_to_char.get(int(i), "") for i in seq)
+        return inputs, decode
+    vocab = _embedding_vocab(model)
+    inputs = tokenizer(prefix, return_tensors="pt")
+    if vocab is not None:
+        ids = inputs["input_ids"]
+        inputs["input_ids"] = torch.where(
+            ids >= vocab, torch.zeros_like(ids), ids)
+    decode = lambda seq: tokenizer.decode(seq, skip_special_tokens=True)
+    return inputs, decode
+
+
 def _generate_ids(model, tokenizer, prefix: str, max_new_tokens: int,
                   do_sample: bool, temperature: float, top_p: float,
                   top_k: int, seed: int | None) -> str:
     if seed is not None:
         torch.manual_seed(seed)
-    inputs = tokenizer(prefix, return_tensors="pt")
+    inputs, decode = _encode_prefix(model, tokenizer, prefix)
     pad_id = tokenizer.eos_token_id
     if tokenizer.pad_token_id is not None:
         pad_id = tokenizer.pad_token_id
@@ -119,8 +191,7 @@ def _generate_ids(model, tokenizer, prefix: str, max_new_tokens: int,
     with torch.no_grad():
         out = model.generate(**inputs, **kwargs)
     new_tokens = out[0][inputs["input_ids"].shape[1]:]
-    text = tokenizer.decode(new_tokens, skip_special_tokens=True)
-    return normalize_completion(text)
+    return normalize_completion(decode(new_tokens))
 
 
 def generate_greedy(model, tokenizer, prefix: str,
@@ -135,8 +206,33 @@ def generate_samples(model, tokenizer, prefix: str, n: int,
                      max_new_tokens: int, temperature: float = 0.8,
                      top_p: float = 0.95, top_k: int = 50,
                      seed: int = 0) -> list[str]:
-    """n sampled completions. Sample i uses seed + i (reproducible)."""
-    return [_generate_ids(model, tokenizer, prefix, max_new_tokens,
-                          do_sample=True, temperature=temperature,
-                          top_p=top_p, top_k=top_k, seed=seed + i)
-            for i in range(n)]
+    """n sampled completions, drawn in one batched generate call.
+
+    One call with num_return_sequences=n instead of n sequential calls:
+    the same sampling distribution (temperature/top-p/top-k), drawn in a
+    single batched forward pass, which is several times faster on CPU.
+    A single seed governs the whole batch; the n draws are independent
+    samples from the same distribution, so the pass@k estimate is
+    unchanged (only the RNG stream differs from one-call-per-sample).
+    """
+    if n <= 0:
+        return []
+    torch.manual_seed(seed)
+    inputs, decode = _encode_prefix(model, tokenizer, prefix)
+    pad_id = tokenizer.eos_token_id
+    if tokenizer.pad_token_id is not None:
+        pad_id = tokenizer.pad_token_id
+    kwargs = {
+        "max_new_tokens": max_new_tokens,
+        "do_sample": True,
+        "temperature": temperature,
+        "top_p": top_p,
+        "top_k": top_k,
+        "num_return_sequences": n,
+        "pad_token_id": pad_id,
+        "eos_token_id": tokenizer.eos_token_id,
+    }
+    with torch.no_grad():
+        out = model.generate(**inputs, **kwargs)
+    prefix_len = inputs["input_ids"].shape[1]
+    return [normalize_completion(decode(seq[prefix_len:])) for seq in out]

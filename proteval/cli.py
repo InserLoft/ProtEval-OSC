@@ -112,6 +112,9 @@ def cmd_run(args) -> int:
               f"({r['time_s']}s)")
     scores = scoring.score_task_results(results, k=args.n)
     _print(f"scores: {json.dumps(scores)}")
+    _print(f"ProtEval score: {scores['proteval_score']} / 100 "
+           f"(overall pass@1 {scores['proteval_score']:.1f}%, "
+           f"{scores['overall']['n_tasks']} tasks)")
     _print(f"total time: {time.time() - t0:.1f}s")
     out = {
         "proteval_version": __version__,
@@ -155,9 +158,12 @@ def cmd_score(args) -> int:
                              "greedy_pass": greedy_pass,
                              "sample_passes": sample_passes})
     scores = scoring.score_task_results(task_results,
-                                        k=max(1, len(task_results[0]["sample_passes"]))
+                                        k=(len(task_results[0]["sample_passes"]) or 10)
                                         if task_results else 10)
     _print(json.dumps(scores, indent=2))
+    _print(f"ProtEval score: {scores['proteval_score']} / 100 "
+           f"(overall pass@1 {scores['proteval_score']:.1f}%, "
+           f"{scores['overall']['n_tasks']} tasks)")
     return 0
 
 

@@ -156,10 +156,13 @@ This answers "does the model know what a protein is?" without asking it to follo
 
 ## 7. Metrics
 
+- **ProtEval Score**: the headline number, a single value from 0 to 100. It is overall pass@1 × 100. This is the number a model reports in benchmark tables — one number per model per track, the way HumanEval reports one pass@1. The three families have the same number of tasks (16 each), so the score also equals the mean of the three family pass@1 values.
 - **pass@1**: greedy decoding (temperature 0), one completion per task. Fraction of tasks passed.
 - **pass@10**: n = 10 samples at temperature 0.8, top-p 0.95, max_new_tokens per task. A task passes if ≥ 1 sample passes all checks. Report the fraction of tasks passed.
-- **Per-family pass@1 / pass@10**: the three families reported separately — a model can be good at motifs and bad at families, and the reader must see that.
-- **Distribution metrics** from §6, reported alongside, never folded into pass@k.
+- **Per-family pass@1 / pass@10**: the three families reported separately — a model can be good at motifs and bad at families, and the reader must see that. The per-family scores are always reported alongside the ProtEval Score, never replaced by it.
+- **Distribution metrics** from §6, reported alongside, never folded into pass@k or into the ProtEval Score.
+
+A run always ends by printing the ProtEval Score first, then the per-family breakdown. pass@10 is reported alongside and is never folded into the score: the score is greedy pass@1 only, so it is comparable between a greedy-only run and a full run.
 
 Why n = 10 and not n = 200: protein generation on CPU costs ~1–3 s/token (measured on a 1B-parameter causal protein model on CPU), so 200 samples per task is infeasible for most labs. n = 10 keeps the benchmark runnable while still separating models. The estimator is the unbiased pass@k estimator with n = k = 10 for pass@10.
 
@@ -190,7 +193,7 @@ Reference baselines are measured under the same protocol, same task set, same se
 
 ## 11. Presentation
 
-Leaderboard tables use the research-tables skill (black page, white rounded card, winner in dark, Open Sans, English, no "Fig." labels). One row per task family plus overall pass@1/pass@10; one column per model.
+Leaderboard tables use the research-tables skill (black page, white rounded card, winner in dark, Open Sans, English, no "Fig." labels). One row per task family plus overall pass@1/pass@10; one column per model. The ProtEval Score is the headline row: the single number a model reports in benchmark tables.
 
 ## 12. Roadmap
 

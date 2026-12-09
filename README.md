@@ -7,6 +7,11 @@ sequence and hidden checks decide if it passed. Prompts are sequences, not
 English: the model receives a prefix and completes it. The headline metric
 is **pass@k** (pass@1 greedy, pass@10 with n=10 samples at temperature 0.8).
 
+Every run ends with a single headline number, the **ProtEval Score**
+(0-100): overall pass@1 × 100. It is the number a model reports in
+benchmark tables — one number per model per track. The per-family
+pass@1/pass@10 scores are reported alongside it, never replaced by it.
+
 Status: v1.0 (December 8, 2026). 48 tasks and harness built and validated
 (48/48 canonical pass, 0/100 random pass per task).
 See [proteval-design-v1.md](proteval-design-v1.md) for the full design.
