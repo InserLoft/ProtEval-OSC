@@ -217,14 +217,11 @@ def fetch_entry_json(accession: str) -> dict:
 
 
 def load_exclusions() -> set[str]:
-    """Accessions used by the earlier CNB-3 benchmark (must not be reused)."""
-    fasta = Path.home() / "workspace/cnb3-benchmark/sequences.fasta"
-    out = set()
-    if fasta.is_file():
-        for line in fasta.read_text(encoding="utf-8").splitlines():
-            if line.startswith(">sp|"):
-                out.add(line.split("|")[1])
-    return out
+    """Accessions reserved by an earlier internal benchmark (must not be reused)."""
+    f = Path(__file__).with_name("excluded_accessions.json")
+    if not f.is_file():
+        return set()
+    return set(json.loads(f.read_text(encoding="utf-8")))
 
 
 # ---------------------------------------------------------------------------

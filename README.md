@@ -55,4 +55,4 @@ ProtEval-OSC/
 
 ## Baselines (launch)
 
-CNB-3, CNB-5, ProtGPT2, ProGen2-base, ProGen2-medium, RITA-L.
+Reference baselines are measured under the same protocol, same task set, same seeds, and published on the official leaderboard as models are verified. This repository ships no model-specific results.

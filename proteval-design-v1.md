@@ -17,17 +17,17 @@ What exists today measures something else:
 |---|---|---|
 | ProteinGym | Mutation-effect scoring (likelihood vs DMS) | Scoring, not generation |
 | FLIP / FLIP2 | Supervised fitness prediction | Needs trained probes; not generation |
-| PDFBench | De novo design from function/description | Conditional + structure (ESMFold); not for unconditional sequence LMs |
+| PDFBench | De novo design from function/description | Conditional + structure prediction; not for unconditional sequence LMs |
 | ProtDBench | Binder design with structure predictors | Structure-based binder design |
 | PROTEAN (Oct 2026) | LLM agents + 3D structure backends, text-guided editing | Agents and structure; pass@16; not pure sequence LMs |
 
-The open slot: a pass@k test for **causal, sequence-only protein language models** — CNB-3, CNB-5, ProtGPT2, ProGen2, RITA — the models that only know how to continue an amino-acid sequence.
+The open slot: a pass@k test for **causal, sequence-only protein language models** — any model that only knows how to continue an amino-acid sequence.
 
 ## 3. Design principles
 
 1. **Prompts are sequences, not English.** A causal protein LM does not follow instructions. It continues sequences. So the "specification" of a task is a sequence prefix (plus a length budget), never natural language. Tier 2 (conditional/instruct models) comes later.
 2. **Pass or fail, nothing soft.** Each task has hidden checks; a sample passes only if it passes *all* of them. No partial credit, no likelihood proxy. This is what makes the score hard to game.
-3. **Checks are cheap, deterministic, and sequence-only in v1.** Regex, Biopython ProtParam, HMMER. No structure prediction in v1 (ESMFold/pLDDT is a v2 tier — too slow on CPU, too heavy for a first version).
+3. **Checks are cheap, deterministic, and sequence-only in v1.** Regex, Biopython ProtParam, HMMER. No structure prediction in v1 (structure prediction / pLDDT is a v2 tier — too slow on CPU, too heavy for a first version).
 4. **Tasks are hand-designed from held-out sequences.** Tasks must not be copied from training data. Prefixes come from held-out proteins (post-cutoff or low-similarity to known training data).
 5. **Small and strict beats big and loose.** Sparse tests get gamed. v1 is 48 tasks, each with multiple checks.
 6. **Open where it matters, closed where it counts.** ProtEval OSC is fully open (see §3.5). ProtEval (the verification set) is held back — that is what makes the real score trustworthy.
@@ -161,7 +161,7 @@ This answers "does the model know what a protein is?" without asking it to follo
 - **Per-family pass@1 / pass@10**: the three families reported separately — a model can be good at motifs and bad at families, and the reader must see that.
 - **Distribution metrics** from §6, reported alongside, never folded into pass@k.
 
-Why n = 10 and not n = 200: protein generation on CPU costs ~1–3 s/token (measured on CNB-3), so 200 samples per task is infeasible for most labs. n = 10 keeps the benchmark runnable while still separating models. The estimator is the unbiased pass@k estimator with n = k = 10 for pass@10.
+Why n = 10 and not n = 200: protein generation on CPU costs ~1–3 s/token (measured on a 1B-parameter causal protein model on CPU), so 200 samples per task is infeasible for most labs. n = 10 keeps the benchmark runnable while still separating models. The estimator is the unbiased pass@k estimator with n = k = 10 for pass@10.
 
 ## 8. Evaluation protocol
 
@@ -174,7 +174,7 @@ Why n = 10 and not n = 200: protein generation on CPU costs ~1–3 s/token (meas
 
 ## 9. Baselines (launch)
 
-CNB-3, CNB-5, ProtGPT2, ProGen2-base, ProGen2-medium, RITA-L. Measured under the same protocol, same task set, same seeds. ESM-2 is excluded as a generator (masked model); it may appear as a *scorer* in a future tier, never as a competing generator.
+Reference baselines are measured under the same protocol, same task set, same seeds, and published on the official leaderboard as models are verified. Masked models are excluded as generators (they do not generate sequences); they may appear as *scorers* in a future tier, never as competing generators.
 
 ## 10. Anti-contamination
 
@@ -196,7 +196,7 @@ Leaderboard tables use the research-tables skill (black page, white rounded card
 
 - **v1.0** (this document): 48 completion tasks + distribution suite, Tier 1 only.
 - **v1.1**: more tasks per family (target 96), harder motifs, tighter property ranges.
-- **v2**: structure tier — ESMFold pLDDT foldability check on a subset of tasks (GPU-only); Tier 2 conditional tasks for tag/instruct models (ProGen tags, ZymCTRL EC numbers).
+- **v2**: structure tier — predicted foldability (pLDDT) check on a subset of tasks (GPU-only); Tier 2 conditional tasks for tag/instruct models (control tags, EC numbers).
 - **Later**: wet-lab validation track (clearly labeled, separate from the in-silico score).
 
 ## 13. Open decisions

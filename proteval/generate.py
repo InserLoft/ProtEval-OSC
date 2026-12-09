@@ -1,10 +1,9 @@
 """Model loading and sequence generation for ProtEval.
 
 Supports any causal LM loadable with transformers' AutoModelForCausalLM,
-plus CaelisNeuralBase-3, whose repo ships its own modeling classes
-(loading them is the approach already used and user-authorized for the
-CNB-3 benchmarks: the Hub config has no auto_map, so the classes are
-imported directly from the model directory without modifying its files).
+plus models whose repository ships its own modeling classes (a Hub config
+without auto_map): the classes are imported directly from the model
+directory without modifying its files.
 """
 
 from __future__ import annotations
@@ -31,6 +30,47 @@ def normalize_completion(text: str) -> str:
     return _WHITESPACE.sub("", text)
 
 
+def _load_custom_package(path: str, torch_dtype):
+    """Load a model from a directory shipping modeling_*.py + configuration_*.py.
+
+    The modules load as a package so relative imports inside them resolve.
+    The config class is the PretrainedConfig subclass in the configuration
+    module; the model class is the PreTrainedModel subclass defined in the
+    modeling module. Returns (model, True), or (None, False) when the
+    directory has no such modules or no matching classes.
+    """
+    model_dir = Path(path)
+    if not model_dir.is_dir():
+        return None, False
+    modeling = sorted(model_dir.glob("modeling_*.py"))
+    configuration = sorted(model_dir.glob("configuration_*.py"))
+    if not modeling or not configuration:
+        return None, False
+    pkg_name = "custommodelpkg"
+    pkg = types.ModuleType(pkg_name)
+    pkg.__path__ = [path]
+    sys.modules[pkg_name] = pkg
+    cfg_mod = importlib.import_module(f"{pkg_name}.{configuration[0].stem}")
+    mdl_mod = importlib.import_module(f"{pkg_name}.{modeling[0].stem}")
+    from transformers import PreTrainedModel, PretrainedConfig
+    config_cls = next(
+        (c for c in vars(cfg_mod).values()
+         if isinstance(c, type) and issubclass(c, PretrainedConfig)
+         and c is not PretrainedConfig),
+        None)
+    model_cls = next(
+        (c for c in vars(mdl_mod).values()
+         if isinstance(c, type) and issubclass(c, PreTrainedModel)
+         and c.__module__.startswith(pkg_name)),
+        None)
+    if config_cls is None or model_cls is None:
+        return None, False
+    config = config_cls.from_pretrained(path)
+    model = model_cls.from_pretrained(
+        path, dtype=torch_dtype, config=config)
+    return model, True
+
+
 def load_model(path: str, dtype: str = "float32",
                trust_remote_code: bool = False):
     """Load a causal LM + tokenizer from a local path or HF id.
@@ -39,26 +79,11 @@ def load_model(path: str, dtype: str = "float32",
     """
     path = str(path)
     torch_dtype = torch.float32 if dtype == "float32" else torch.float16
-    model_dir = Path(path)
-    is_cnb3 = (model_dir.is_dir()
-               and (model_dir / "modeling_cnb3.py").is_file())
     t0 = __import__("time").time()
     tokenizer = AutoTokenizer.from_pretrained(
         path, trust_remote_code=trust_remote_code)
-    if is_cnb3:
-        # modeling_cnb3.py uses a relative import
-        # (from .configuration_cnb3 import ...), so it must load as part
-        # of a package. Build a virtual package pointing at the model
-        # directory; the repo files themselves are not modified.
-        pkg = types.ModuleType("cnb3pkg")
-        pkg.__path__ = [path]
-        sys.modules["cnb3pkg"] = pkg
-        cfg_mod = importlib.import_module("cnb3pkg.configuration_cnb3")
-        mdl_mod = importlib.import_module("cnb3pkg.modeling_cnb3")
-        config = cfg_mod.CaelisNeuralBaseConfig.from_pretrained(path)
-        model = mdl_mod.CaelisNeuralBase.from_pretrained(
-            path, dtype=torch_dtype, config=config)
-    else:
+    model, custom_package = _load_custom_package(path, torch_dtype)
+    if model is None:
         model = AutoModelForCausalLM.from_pretrained(
             path, trust_remote_code=trust_remote_code, dtype=torch_dtype)
     model.eval()
@@ -68,7 +93,7 @@ def load_model(path: str, dtype: str = "float32",
         "dtype": dtype,
         "params": int(n_params),
         "load_time_s": round(__import__("time").time() - t0, 1),
-        "is_cnb3": is_cnb3,
+        "custom_package": custom_package,
     }
     return model, tokenizer, info
 
