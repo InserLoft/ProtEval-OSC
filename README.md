@@ -1,4 +1,4 @@
-# ProtEval
+# ProtEval OSC
 
 **The benchmark for protein-generating models.**
 
