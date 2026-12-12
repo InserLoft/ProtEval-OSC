@@ -85,6 +85,17 @@ To compare canonical fragments with current UniProt records, add
 --verify-uniprot. This requires network access and reports source-sequence
 drift rather than changing any task.
 
+Build a pilot panel of real-sequence criterion controls from reviewed UniProt
+entries (requires network access and, for family tasks, the matching Pfam HMM):
+
+~~~bash
+python scripts/build_real_sequence_controls.py --task-id osc-family-001 --count 5 --out audit/real-controls-family-001.json
+~~~
+
+These are not experimentally validated biological negatives. Review the
+selection rules and limitations in
+[docs/real-sequence-controls.md](docs/real-sequence-controls.md).
+
 Use --trust-remote-code only when the model repository's Python code has
 been reviewed and is trusted. The default does not import custom model code.
 
