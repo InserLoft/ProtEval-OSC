@@ -142,6 +142,7 @@ def fetch_reviewed_candidates(task: Any, size: int = 500) -> tuple[list[dict[str
             ),
             "organism": item.get("organism", {}).get("scientificName"),
             "organism_id": item.get("organism", {}).get("taxonId"),
+            "taxonomy_lineage": item.get("organism", {}).get("lineage", []),
             "annotation_score": item.get("annotationScore"),
         })
     release = {
