@@ -15,8 +15,9 @@ change any task, source accession, canonical sequence, threshold, or manifest.
 
 For each task, the script:
 
-1. Queries reviewed UniProtKB entries in the task's target-length interval,
-   explicitly excluding the task's own source accession.
+1. Queries reviewed UniProtKB entries in the task's target-length interval.
+   The task's own source accession is excluded in the API query, and every
+   source accession used by the frozen benchmark is excluded again locally.
 2. Rejects sequences containing non-standard amino-acid symbols.
 3. Requires the candidate to pass the task's validity and length checks.
 4. Requires every task-specific target check to fail: target Pfam HMM check
@@ -27,7 +28,9 @@ For each task, the script:
    maximum distance.
 6. Records accession, UniProt sequence version/date, organism and taxonomy ID,
    annotation score, retrieval timestamp, UniProt release headers, query,
-   sequence checksum, length, composition distance, and per-check evidence.
+   sequence checksum, the selected amino-acid sequence, length, composition
+distance, and per-check evidence. The sequence is retained in the output so
+the panel can be independently re-evaluated.
 
 The default maximum composition distance is 0.25. This is a transparent
 screening parameter, not a universal biological equivalence threshold.
