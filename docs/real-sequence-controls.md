@@ -26,13 +26,14 @@ For each task, the script:
 5. Ranks accepted records by normalized L1 distance between amino-acid
    frequency profiles and selects the closest candidates within the configured
    maximum distance.
-6. Records accession, UniProt entry and sequence versions, sequence and
-   annotation update dates, protein-existence evidence, organism, taxonomy
-   ID and lineage, annotated domain features, GO cross-references, annotation
-   score, retrieval timestamp, UniProt release headers, query, sequence
-   checksum, the selected amino-acid sequence, length, composition distance,
-   and per-check evidence. The sequence is retained in the output so the
-   panel can be independently re-evaluated.
+6. Fetches each selected accession's full UniProt entry separately and
+   verifies that its sequence checksum matches the search result. Records
+   entry and sequence versions, sequence and annotation update dates,
+   protein-existence evidence, organism, taxonomy ID and lineage, annotated
+   domain features, GO cross-references, annotation score, both retrieval
+   timestamps and release headers, query, sequence checksum, the selected
+   amino-acid sequence, length, composition distance, and per-check evidence.
+   Candidates with a sequence mismatch are not accepted.
 
 The default maximum composition distance is 0.25. This is a transparent
 screening parameter, not a universal biological equivalence threshold.
