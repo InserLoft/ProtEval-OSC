@@ -34,10 +34,10 @@ Scores from the two tracks are distinct and should not be compared directly.
 The pinned runtime dependencies are listed in requirements.txt. The reference
 environment is Python 3.12.
 
-```bash
+~~~bash
 python -m pip install -e .
 python -m pip install -r requirements-dev.txt
-```
+~~~
 
 For CPU-only installations, install the matching CPU build of PyTorch before
 installing the remaining requirements. CUDA builds should be installed using
@@ -47,33 +47,54 @@ the PyTorch instructions for the target system.
 
 Validate the public task set:
 
-```bash
+~~~bash
 python -m proteval validate tasks/v1.0 --n-random 100 --seed 0
-```
+~~~
 
 Run a model on the full task set:
 
-```bash
+~~~bash
 python -m proteval run --tasks tasks/v1.0 --model MODEL_ID --device auto --dtype float32 --n 10 --seed 0 --out results.json
-```
+~~~
 
 Run greedy-only evaluation:
 
-```bash
+~~~bash
 python -m proteval run --tasks tasks/v1.0 --model MODEL_ID --greedy-only --device auto --out greedy-results.json
-```
+~~~
 
 Re-score saved completions:
 
-```bash
+~~~bash
 python -m proteval score --tasks tasks/v1.0 --completions results.json
-```
+~~~
 
 Inspect unconditional sequence distributions:
 
-```bash
+~~~bash
 python -m proteval dist --model MODEL_ID --device auto --n 100
-```
+~~~
+
+Audit task provenance and deterministic sequence controls:
+
+~~~bash
+python scripts/audit_tasks.py --tasks tasks/v1.0 --out audit-report.json
+~~~
+
+To compare canonical fragments with current UniProt records, add
+--verify-uniprot. This requires network access and reports source-sequence
+drift rather than changing any task.
+
+Build a pilot panel of real-sequence criterion controls from reviewed UniProt
+entries (requires network access and, for family tasks, the matching Pfam HMM):
+
+~~~bash
+python scripts/build_real_sequence_controls.py --task-id osc-family-001 --count 5 --out audit/real-controls-family-001.json
+~~~
+
+These are not experimentally validated biological negatives. Review the
+selection rules and limitations in
+[docs/real-sequence-controls.md](docs/real-sequence-controls.md).
 
 Use --trust-remote-code only when the model repository's Python code has
 been reviewed and is trusted. The default does not import custom model code.
@@ -88,12 +109,16 @@ withhold the score.
 A run using --limit is partial and is marked as ineligible for an official
 full-set score. Greedy-only runs report no sampled pass@k value.
 
+The deterministic controls in the curation audit are synthetic stress tests,
+not biologically annotated negative examples. See
+docs/curation-audit-v1.0.md for scope and limitations.
+
 See docs/protocol-v1.1.md for the operational rules and
 proteval-design-v1.md for the original benchmark rationale.
 
 ## Repository layout
 
-```
+~~~
 ProtEval-OSC/
   tasks/v1.0/        # 48 public tasks and their manifest
   proteval/          # loader, generation, checks, scoring, CLI
@@ -101,7 +126,7 @@ ProtEval-OSC/
   scripts/           # task curation and HMM extraction
   tests/             # automated tests
   docs/              # protocol and development notes
-```
+~~~
 
 ## License
 

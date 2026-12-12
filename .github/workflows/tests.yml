@@ -28,3 +28,18 @@ jobs:
           python -m pip install -r requirements-dev.txt
       - name: Run tests
         run: python -m pytest
+      - name: Audit frozen v1.0 task set
+        run: python scripts/audit_tasks.py --tasks tasks/v1.0 --negative-samples 1 --out audit-report.json
+      - name: Build reviewed-UniProt family control pilot
+        if: github.event_name == 'pull_request' && github.head_ref == 'audit/curation-provenance'
+        continue-on-error: true
+        run: |
+          mkdir -p audit
+          python scripts/build_real_sequence_controls.py --task-id osc-family-001 --count 1 --query-size 500 --max-composition-distance 0.25 --out audit/real-controls-family-001.json
+      - name: Upload reviewed-UniProt family control pilot
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'audit/curation-provenance'
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-sequence-controls-family-001
+          path: audit/real-controls-family-001.json
+          if-no-files-found: warn
