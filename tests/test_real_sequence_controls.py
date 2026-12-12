@@ -30,7 +30,7 @@ def test_motif_control_requires_target_absent_and_guards_pass(tmp_path):
         ]
     )
     accepted = classify_candidate("AAAAAAAAAA", task, str(tmp_path))
-    rejected = classify_candidate("AACAAACAAA", task, str(tmp_path))
+    rejected = classify_candidate("AACAACAAAA", task, str(tmp_path))
     assert accepted["accepted"] is True
     assert accepted["status"] == "criterion_negative"
     assert rejected["accepted"] is False
