@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
@@ -240,11 +241,19 @@ def main() -> int:
     }
     reports = []
     for task in tasks:
-        reports.append(build_task_controls(
-            task, args.count, args.query_size,
-            args.max_composition_distance, str(ROOT / "pfam"),
-            excluded_accessions
-        ))
+        try:
+            reports.append(build_task_controls(
+                task, args.count, args.query_size,
+                args.max_composition_distance, str(ROOT / "pfam"),
+                excluded_accessions
+            ))
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as error:
+            reports.append({
+                "task_id": task.id,
+                "status": "retrieval_error",
+                "error": f"{type(error).__name__}: {error}",
+                "requested_controls": args.count,
+            })
     report = {
         "schema_version": "1.0",
         "benchmark": "ProtEval OSC",
