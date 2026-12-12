@@ -231,6 +231,14 @@ def audit_task_set(task_dir: Path, repo_root: Path, negative_samples: int = 5,
             "task_ids_missing_from_manifest": sorted(task_ids - manifest_ids),
             "orphan_manifest_ids": sorted(manifest_ids - task_ids),
             "duplicate_manifest_ids": sorted(set(manifest_duplicates)),
+            "manifest_accession_mismatches": sorted(
+                report["id"] for report in task_reports
+                if not report["manifest"]["accession_matches"]
+            ),
+            "manifest_audit_missing": sorted(
+                report["id"] for report in task_reports
+                if not report["manifest"]["audit_record_present"]
+            ),
             "duplicate_source_accessions": duplicate_accessions,
             "canonical_status_counts": dict(canonical_statuses),
             "historical_query_provenance": "not recorded in the v1.0 task files",
@@ -277,6 +285,8 @@ def main() -> int:
         and not integrity["task_ids_missing_from_manifest"]
         and not integrity["orphan_manifest_ids"]
         and not integrity["duplicate_manifest_ids"]
+        and not integrity["manifest_accession_mismatches"]
+        and not integrity["manifest_audit_missing"]
         and not integrity["duplicate_source_accessions"]
         and integrity["canonical_status_counts"].get("fail", 0) == 0
         and integrity["canonical_status_counts"].get("error", 0) == 0
