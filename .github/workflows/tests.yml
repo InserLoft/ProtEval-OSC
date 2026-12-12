@@ -35,7 +35,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p audit
-          python scripts/build_real_sequence_controls.py --task-id osc-family-001 --count 1 --query-size 500 --out audit/real-controls-family-001.json
+          python scripts/build_real_sequence_controls.py --task-id osc-family-001 --count 1 --query-size 500 --max-composition-distance 0.25 --out audit/real-controls-family-001.json
       - name: Upload reviewed-UniProt family control pilot
         if: always() && github.event_name == 'pull_request' && github.head_ref == 'audit/curation-provenance'
         uses: actions/upload-artifact@v4
