@@ -96,7 +96,7 @@ def fetch_reviewed_candidates(task: Any, size: int = 500) -> tuple[list[dict[str
         "query": query,
         "format": "json",
         "size": min(max(size, 1), 500),
-        "fields": "accession,sequence,protein_name,organism_name,organism_id,annotation_score",
+        "fields": "accession,sequence,protein_name,organism_name,organism_id,annotation_score,protein_existence,ft_domain,go,lineage",
     })
     request = urllib.request.Request(
         f"{SEARCH_URL}?{params}",
@@ -115,6 +115,27 @@ def fetch_reviewed_candidates(task: Any, size: int = 500) -> tuple[list[dict[str
             "sequence": sequence,
             "sequence_version": item.get("sequence", {}).get("version"),
             "sequence_modified": item.get("sequence", {}).get("modified"),
+            "entry_version": item.get("entryAudit", {}).get("entryVersion"),
+            "entry_last_annotation_update": item.get("entryAudit", {}).get("lastAnnotationUpdateDate"),
+            "protein_existence": item.get("proteinExistence"),
+            "domain_features": [
+                {
+                    "type": feature.get("type"),
+                    "description": feature.get("description"),
+                    "begin": feature.get("begin"),
+                    "end": feature.get("end"),
+                }
+                for feature in item.get("features", [])
+                if feature.get("type") == "Domain"
+            ],
+            "go_annotations": [
+                {
+                    "id": ref.get("id"),
+                    "properties": ref.get("properties", []),
+                }
+                for ref in item.get("uniProtKBCrossReferences", [])
+                if ref.get("database") == "GO"
+            ],
             "protein_name": (
                 item.get("proteinDescription", {})
                 .get("recommendedName", {}).get("fullName", {}).get("value")
