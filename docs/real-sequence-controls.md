@@ -32,9 +32,10 @@ For each task, the script:
    verifies that its sequence checksum matches the search result. Records
    entry and sequence versions, sequence and annotation update dates,
    protein-existence evidence, organism, taxonomy ID and lineage, annotated
-   domain features, GO cross-references, annotation score, both retrieval
-   timestamps and release headers, query, sequence checksum, the selected
-   amino-acid sequence, length, composition distance, and per-check evidence.
+   domain features, family/domain/function comments, GO cross-references,
+   annotation score, both retrieval timestamps and release headers, query,
+   sequence checksum, the selected amino-acid sequence, length, composition
+   distance, and per-check evidence.
    Candidates with a sequence mismatch are not accepted.
 
 The default maximum composition distance is 0.25. This is a transparent
