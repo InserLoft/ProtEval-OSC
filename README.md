@@ -2,62 +2,117 @@
 
 **The benchmark for protein-generating models.**
 
-ProtEval asks a causal protein language model to complete an amino-acid
-sequence and hidden checks decide if it passed. Prompts are sequences, not
-English: the model receives a prefix and completes it. The headline metric
-is **pass@k** (pass@1 greedy, pass@10 with n=10 samples at temperature 0.8).
+ProtEval OSC evaluates causal protein language models on amino-acid sequence
+completion. A model receives a protein prefix and generates a continuation;
+the public task checks are applied to the complete sequence.
 
-Every run ends with a single headline number, the **ProtEval Score**
-(0-100): overall pass@1 × 100. It is the number a model reports in
-benchmark tables — one number per model per track. The per-family
-pass@1/pass@10 scores are reported alongside it, never replaced by it.
+The headline **ProtEval Score** is greedy pass@1 multiplied by 100. Sampled
+pass@k and per-family results are reported separately.
 
-Status: v1.0 (December 8, 2026). 48 tasks and harness built and validated
-(48/48 canonical pass, 0/100 random pass per task).
-See [proteval-design-v1.md](proteval-design-v1.md) for the full design.
+## Status
 
-## Two versions
+The public v1.0 task set remains frozen at 48 tasks. The 1.1 development
+series improves the evaluation harness, task validation, error handling, and
+reproducibility without silently changing those task definitions.
 
-- **ProtEval:** the held-back verification set (same format, same families,
-  same difficulty as OSC, different tasks). Only Inserloft Research runs
-  it. A lab that wants to demonstrate real efficacy contacts Inserloft or
-  Inserloft Research for verification; the score is published on the
-  official leaderboard. This is the test set. "ProtEval" with no qualifier
-  means this one.
-- **ProtEval OSC (Open Source):** the 48 tasks of v1.0, open. Code MIT,
-  task data CC-BY-4.0. Anyone can run it and report a score. This is the
-  dev set.
+The v1.0 manifest records 48/48 canonical solutions passing and 0/100 random
+sequences passing per task. These are curation checks, not evidence that every
+passing completion is biologically functional or resistant to contamination.
 
-OSC and ProtEval scores are different numbers — compare within a track,
-never across tracks.
+## Tracks
 
-## Verification
+- **ProtEval:** the held-back verification set, administered by Inserloft
+  Research. It is not included in this repository.
+- **ProtEval OSC:** the public development set in this repository. Its tasks
+  and checks are inspectable, so its scores are self-reported development
+  results, not private-set verification claims.
 
-To get a verified ProtEval score, contact Inserloft or Inserloft Research.
-The lab exposes its model behind an API endpoint; Inserloft Research runs
-the held-back set and publishes the score on the official leaderboard.
-First verification per model is free; later verifications are paid.
-Submitting weights instead of an API endpoint costs much more.
+Scores from the two tracks are distinct and should not be compared directly.
 
-## Layout
+## Installation
+
+The pinned runtime dependencies are listed in requirements.txt. The reference
+environment is Python 3.12.
+
+```bash
+python -m pip install -e .
+python -m pip install -r requirements-dev.txt
+```
+
+For CPU-only installations, install the matching CPU build of PyTorch before
+installing the remaining requirements. CUDA builds should be installed using
+the PyTorch instructions for the target system.
+
+## Usage
+
+Validate the public task set:
+
+```bash
+python -m proteval validate tasks/v1.0 --n-random 100 --seed 0
+```
+
+Run a model on the full task set:
+
+```bash
+python -m proteval run --tasks tasks/v1.0 --model MODEL_ID --device auto --dtype float32 --n 10 --seed 0 --out results.json
+```
+
+Run greedy-only evaluation:
+
+```bash
+python -m proteval run --tasks tasks/v1.0 --model MODEL_ID --greedy-only --device auto --out greedy-results.json
+```
+
+Re-score saved completions:
+
+```bash
+python -m proteval score --tasks tasks/v1.0 --completions results.json
+```
+
+Inspect unconditional sequence distributions:
+
+```bash
+python -m proteval dist --model MODEL_ID --device auto --n 100
+```
+
+Use --trust-remote-code only when the model repository's Python code has
+been reviewed and is trusted. The default does not import custom model code.
+
+## Result interpretation
+
+Each check has a model outcome of pass or fail only when it could be
+executed. A missing HMM, unavailable HMMER backend, or other checker failure
+is an evaluation error, not a model failure. Runs with evaluation errors
+withhold the score.
+
+A run using --limit is partial and is marked as ineligible for an official
+full-set score. Greedy-only runs report no sampled pass@k value.
+
+See docs/protocol-v1.1.md for the operational rules and
+proteval-design-v1.md for the original benchmark rationale.
+
+## Repository layout
 
 ```
 ProtEval-OSC/
-  tasks/v1.0/        # the 48 tasks (JSON) + manifest — CC BY 4.0
-  proteval/          # harness: loader, generation, checks, scoring — MIT
-  pfam/              # Pfam 39.0 HMMs for the 16 family tasks
+  tasks/v1.0/        # 48 public tasks and their manifest
+  proteval/          # loader, generation, checks, scoring, CLI
+  pfam/              # Pfam 39.0 HMMs for family tasks
   scripts/           # task curation and HMM extraction
-  proteval-design-v1.md
-  LICENSE            # MIT (code)
-  LICENSE-DATA       # CC BY 4.0 (task data)
+  tests/             # automated tests
+  docs/              # protocol and development notes
 ```
 
 ## License
 
-- Code: MIT License — see `LICENSE`.
-- Task data: CC BY 4.0 — see `LICENSE-DATA`. Attribution: "ProtEval v1.0
-  task set, by Inserloft Research, licensed under CC BY 4.0."
+- Code: MIT License, see LICENSE.
+- Task data: CC BY 4.0, see LICENSE-DATA.
 
-## Baselines (launch)
+Attribution: ProtEval OSC v1.0 task set, by Inserloft Research, licensed
+under CC BY 4.0.
 
-Reference baselines are measured under the same protocol, same task set, same seeds, and published on the official leaderboard as models are verified. This repository ships no model-specific results.
+## Baselines
+
+This repository does not currently publish model-specific baseline results.
+A baseline should include its model revision, generation configuration,
+hardware, environment, and full task-level completions.

@@ -8,6 +8,7 @@ provenance metadata and the canonical (known-passing) solution.
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -44,11 +45,15 @@ def _fail(msg: str) -> ValueError:
 
 def validate_task_dict(d: dict, path: str = "<dict>") -> Task:
     """Validate a raw task dict against the schema. Raises ValueError."""
+    if not isinstance(d, dict):
+        raise _fail(f"{path}: task must be a JSON object")
     for key in ("id", "track", "family", "prefix", "target_length",
                 "max_new_tokens", "checks", "source", "canonical_solution"):
         if key not in d:
             raise _fail(f"{path}: missing required field '{key}'")
 
+    if not isinstance(d["id"], str):
+        raise _fail(f"{path}: id must be a string")
     m = _ID_RE.match(d["id"])
     if not m:
         raise _fail(f"{path}: id '{d['id']}' does not match "
@@ -71,14 +76,16 @@ def validate_task_dict(d: dict, path: str = "<dict>") -> Task:
 
     tl = d["target_length"]
     if (not isinstance(tl, list) or len(tl) != 2
-            or not all(isinstance(x, int) for x in tl) or tl[0] > tl[1]):
+            or not all(type(x) is int for x in tl) or tl[0] > tl[1]):
         raise _fail(f"{path}: target_length must be [min, max] ints, min <= max")
     if tl[0] <= len(prefix):
         raise _fail(f"{path}: target_length min must exceed prefix length "
                     f"({len(prefix)})")
 
-    if not isinstance(d["max_new_tokens"], int) or d["max_new_tokens"] <= 0:
+    if type(d["max_new_tokens"]) is not int or d["max_new_tokens"] <= 0:
         raise _fail(f"{path}: max_new_tokens must be a positive int")
+    if d["max_new_tokens"] < tl[0] - len(prefix):
+        raise _fail(f"{path}: max_new_tokens cannot reach target_length minimum")
 
     canon = d["canonical_solution"]
     if not isinstance(canon, str) or not canon.startswith(prefix):
@@ -89,11 +96,22 @@ def validate_task_dict(d: dict, path: str = "<dict>") -> Task:
     if not (tl[0] <= len(canon) <= tl[1]):
         raise _fail(f"{path}: canonical_solution length {len(canon)} outside "
                     f"target_length {tl}")
+    if d["max_new_tokens"] < len(canon) - len(prefix):
+        raise _fail(f"{path}: max_new_tokens cannot generate canonical_solution")
 
     checks = d["checks"]
     if not isinstance(checks, list) or not checks:
         raise _fail(f"{path}: checks must be a non-empty list")
+    if any(not isinstance(c, dict) for c in checks):
+        raise _fail(f"{path}: every check must be an object")
     types = [c.get("type") for c in checks]
+    names = [c["name"] if "name" in c else
+             (str(c.get("type")) + "-" + str(i))
+             for i, c in enumerate(checks)]
+    if any(not isinstance(name, str) or not name.strip() for name in names):
+        raise _fail(f"{path}: check names must be non-empty strings")
+    if len(names) != len(set(names)):
+        raise _fail(f"{path}: check names must be unique")
     if "valid_aa" not in types:
         raise _fail(f"{path}: checks must include a valid_aa check")
     if "length" not in types:
@@ -102,31 +120,46 @@ def validate_task_dict(d: dict, path: str = "<dict>") -> Task:
         ctype = c.get("type")
         if ctype not in CHECK_TYPES:
             raise _fail(f"{path}: unknown check type '{ctype}'")
-        if ctype == "motif" and "pattern" not in c:
-            raise _fail(f"{path}: motif check needs 'pattern'")
+        if ctype == "motif" and (not isinstance(c.get("pattern"), str) or not c["pattern"]):
+            raise _fail(f"{path}: motif check needs a non-empty pattern")
         if ctype == "motif":
             try:
                 re.compile(c["pattern"])
             except re.error as e:
                 raise _fail(f"{path}: motif pattern invalid: {e}")
-        if ctype == "length" and ("min" not in c or "max" not in c):
-            raise _fail(f"{path}: length check needs 'min' and 'max'")
+        if ctype == "length":
+            if type(c.get("min")) is not int or type(c.get("max")) is not int or c["min"] > c["max"]:
+                raise _fail(f"{path}: length check needs integer min <= max")
         if ctype == "property":
             if c.get("property") not in ("charge", "pi", "gravy"):
                 raise _fail(f"{path}: property check needs property in "
                             f"charge/pi/gravy")
-            if "min" not in c or "max" not in c:
-                raise _fail(f"{path}: property check needs 'min' and 'max'")
+            if (not isinstance(c.get("min"), (int, float)) or isinstance(c.get("min"), bool)
+                    or not isinstance(c.get("max"), (int, float)) or isinstance(c.get("max"), bool)
+                    or not math.isfinite(c["min"]) or not math.isfinite(c["max"])
+                    or c["min"] > c["max"]):
+                raise _fail(f"{path}: property check needs finite min <= max")
+            if "ph" in c and (not isinstance(c["ph"], (int, float)) or isinstance(c["ph"], bool)
+                              or not math.isfinite(c["ph"]) or not 0 <= c["ph"] <= 14):
+                raise _fail(f"{path}: property pH must be finite and between 0 and 14")
         if ctype == "family":
             if "pfam" not in c or "evalue" not in c:
                 raise _fail(f"{path}: family check needs 'pfam' and 'evalue'")
-            if "pfam_version" not in c:
-                raise _fail(f"{path}: family check needs 'pfam_version' "
-                            f"(Pfam release must be pinned)")
+            if (not isinstance(c["pfam"], str) or not c["pfam"].strip()
+                    or not isinstance(c["evalue"], (int, float))
+                    or isinstance(c["evalue"], bool) or not math.isfinite(c["evalue"])
+                    or c["evalue"] <= 0):
+                raise _fail(f"{path}: family check needs a Pfam accession and positive finite evalue")
+            if not isinstance(c.get("pfam_version"), str) or not c["pfam_version"].strip():
+                raise _fail(f"{path}: family check needs a pinned pfam_version")
 
     src = d["source"]
-    if not isinstance(src, dict) or "uniprot" not in src:
-        raise _fail(f"{path}: source must be a dict with 'uniprot' accession")
+    if (not isinstance(src, dict) or not isinstance(src.get("uniprot"), str)
+            or not src["uniprot"].strip()):
+        raise _fail(f"{path}: source must be a dict with a non-empty UniProt accession")
+    version = d.get("version", "1.0")
+    if not isinstance(version, str) or not version.strip():
+        raise _fail(f"{path}: version must be a non-empty string")
 
     return Task(
         id=d["id"],
@@ -138,7 +171,7 @@ def validate_task_dict(d: dict, path: str = "<dict>") -> Task:
         checks=checks,
         source=src,
         canonical_solution=canon,
-        version=d.get("version", "1.0"),
+        version=version,
     )
 
 

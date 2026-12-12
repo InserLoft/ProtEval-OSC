@@ -1,5 +1,7 @@
 # ProtEval — Design v1
 
+> Historical design record: this document records the original v1.0 proposal. Operational behavior for the 1.1 development series is maintained in [docs/protocol-v1.1.md](docs/protocol-v1.1.md). Where this proposal and the public task JSON differ, the versioned task files define the actual v1.0 evaluation set.
+
 **Status:** design v1.0, December 8, 2026 — Inserloft Research
 **Model:** dual-track — ProtEval (private verification set) and ProtEval OSC (public open-source version). Decided December 8, 2026.
 **Name locked:** ProtEval (verified December 8, 2026: no real benchmark uses the name; the only web hits are synthetic filler pages, and DeepMind's *ProEval* is a different framework with a different spelling)
@@ -7,7 +9,7 @@
 
 ## 1. The idea in one line
 
-ProtEval asks a protein model to complete an amino-acid sequence and hidden checks decide if it passed. The headline metric is **pass@k**.
+ProtEval asks a protein model to complete an amino-acid sequence and task checks decide if it passed. Checks are held back only in the private verification track; OSC checks are public. The headline metric is **pass@k**.
 
 ## 2. Why it does not exist yet
 

@@ -9,8 +9,7 @@ Check types (see tasks.py schema):
   motif     — regex present in the sequence
   length    — full length inside [min, max]
   property  — charge (pH 7), isoelectric point, or GRAVY inside [min, max],
-              computed with Biopython ProtParam (manual fallback with the
-              same constants when Biopython is absent)
+              computed with the pinned Biopython ProtParam implementation
   family    — hmmscan against Pfam-A, target family hit with E-value below
               the threshold. Backends: pyhmmer (preferred), hmmscan binary.
               Raises FamilyCheckUnavailable if neither is available.
@@ -28,25 +27,6 @@ import tempfile
 from pathlib import Path
 
 VALID_AA = set("ACDEFGHIKLMNPQRSTVWY")
-
-# pKa values used by Biopython ProtParam (Bio.SeqUtils.IsoelectricPoint,
-# biopython 1.88), for the manual charge fallback. Bio additionally refines
-# the termini by first/last residue; the fallback uses the defaults.
-_PKA = {
-    "Nterm": 7.5, "Cterm": 3.55,
-    "D": 4.05, "E": 4.45, "H": 5.98, "C": 9.0, "Y": 10.0, "K": 10.0,
-    "R": 12.0,
-}
-_POSITIVE = ("Nterm", "K", "R", "H")
-_NEGATIVE = ("Cterm", "D", "E", "C", "Y")
-
-# Kyte-Doolittle hydropathy scale (Biopython ProtParam gravy).
-_KD = {
-    "A": 1.8, "R": -4.5, "N": -3.5, "D": -3.5, "C": 2.5, "Q": -3.5,
-    "E": -3.5, "G": -0.4, "H": -3.2, "I": 4.5, "L": 3.8, "K": -3.9,
-    "M": 1.9, "F": 2.8, "P": -1.6, "S": -0.8, "T": -0.7, "W": -0.9,
-    "Y": -1.3, "V": 4.2,
-}
 
 
 class CheckError(Exception):
@@ -79,51 +59,30 @@ def check_length(seq: str, lo: int, hi: int) -> tuple[bool, str]:
     return False, f"length {len(seq)} outside [{lo}, {hi}]"
 
 
-def charge_at_ph(seq: str, ph: float = 7.0) -> float:
-    """Net charge at a given pH (Henderson-Hasselbalch).
-
-    Tries Biopython ProtParam first; falls back to the same pKa constants
-    implemented directly, so results do not depend on Biopython being
-    installed.
-    """
+def _protein_analysis(seq: str):
+    """Return Biopython's normative protein-property implementation."""
     try:
         from Bio.SeqUtils.ProtParam import ProteinAnalysis
-        return float(ProteinAnalysis(seq).charge_at_pH(ph))
-    except ImportError:
-        pass
-    counts = {aa: seq.count(aa) for aa in "DERHCKY"}
-    charge = 0.0
-    for group in _POSITIVE:
-        n = 1 if group == "Nterm" else counts[group]
-        charge += n / (1.0 + 10.0 ** (ph - _PKA[group]))
-    for group in _NEGATIVE:
-        n = 1 if group == "Cterm" else counts[group]
-        charge -= n / (1.0 + 10.0 ** (_PKA[group] - ph))
-    return charge
+    except ImportError as error:
+        raise CheckError(
+            "Biopython is required for physicochemical property checks"
+        ) from error
+    return ProteinAnalysis(seq)
+
+
+def charge_at_ph(seq: str, ph: float = 7.0) -> float:
+    """Net charge at pH using the pinned Biopython ProtParam implementation."""
+    return float(_protein_analysis(seq).charge_at_pH(ph))
 
 
 def isoelectric_point(seq: str) -> float:
-    try:
-        from Bio.SeqUtils.ProtParam import ProteinAnalysis
-        return float(ProteinAnalysis(seq).isoelectric_point())
-    except ImportError:
-        # Bisection on the manual charge function (same approach as Bio).
-        lo, hi = 0.0, 14.0
-        for _ in range(100):
-            mid = (lo + hi) / 2.0
-            if charge_at_ph(seq, mid) > 0:
-                lo = mid
-            else:
-                hi = mid
-        return (lo + hi) / 2.0
+    """Isoelectric point using Biopython ProtParam."""
+    return float(_protein_analysis(seq).isoelectric_point())
 
 
 def gravy(seq: str) -> float:
-    try:
-        from Bio.SeqUtils.ProtParam import ProteinAnalysis
-        return float(ProteinAnalysis(seq).gravy())
-    except ImportError:
-        return sum(_KD[aa] for aa in seq) / len(seq)
+    """GRAVY hydropathy using Biopython ProtParam."""
+    return float(_protein_analysis(seq).gravy())
 
 
 def check_property(seq: str, prop: str, lo: float, hi: float,
@@ -240,11 +199,27 @@ def run_checks(seq: str, checks: list, hmm_dir: str | None = None) -> dict:
     check cannot be evaluated at all (e.g. family check without HMMER).
     """
     results = {}
+    valid, valid_detail = check_valid_aa(seq)
+    if not valid:
+        for i, check in enumerate(checks):
+            ctype = check["type"]
+            name = check.get("name", f"{ctype}-{i}")
+            if ctype == "valid_aa":
+                results[name] = {"passed": False, "detail": valid_detail,
+                                 "type": ctype}
+            else:
+                results[name] = {
+                    "passed": False,
+                    "detail": "not evaluated: sequence contains invalid amino-acid characters",
+                    "type": ctype,
+                }
+        return results
+
     for i, c in enumerate(checks):
         ctype = c["type"]
         name = c.get("name", f"{ctype}-{i}")
         if ctype == "valid_aa":
-            passed, detail = check_valid_aa(seq)
+            passed, detail = True, valid_detail
         elif ctype == "motif":
             passed, detail = check_motif(seq, c["pattern"])
         elif ctype == "length":
