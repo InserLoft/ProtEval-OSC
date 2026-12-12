@@ -96,7 +96,7 @@ def fetch_reviewed_candidates(task: Any, size: int = 500) -> tuple[list[dict[str
         "query": query,
         "format": "json",
         "size": min(max(size, 1), 500),
-        "fields": "accession,sequence,protein_name,organism_name,organism_id,entry_type,annotation_score",
+        "fields": "accession,sequence,protein_name,organism_name,organism_id,annotation_score",
     })
     request = urllib.request.Request(
         f"{SEARCH_URL}?{params}",
@@ -121,7 +121,6 @@ def fetch_reviewed_candidates(task: Any, size: int = 500) -> tuple[list[dict[str
             ),
             "organism": item.get("organism", {}).get("scientificName"),
             "organism_id": item.get("organism", {}).get("taxonId"),
-            "entry_type": item.get("entryType"),
             "annotation_score": item.get("annotationScore"),
         })
     release = {
@@ -136,7 +135,6 @@ def build_task_controls(task: Any, count: int, size: int,
                         hmm_dir: str,
                         excluded_accessions: set[str]) -> dict[str, Any]:
     retrieved, query_meta = fetch_reviewed_candidates(task, size)
-    source_accession = task.source["uniprot"]
     candidates = []
     seen = set()
     for record in retrieved:
