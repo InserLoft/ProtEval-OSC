@@ -38,6 +38,7 @@ def test_existing_public_tasks_validate():
     [
         (lambda d: d.update(target_length=[True, 20]), "target_length"),
         (lambda d: d.update(max_new_tokens=True), "max_new_tokens"),
+        (lambda d: d["checks"][0].update(name=0), "check names"),
         (
             lambda d: (
                 d["checks"][0].update(name="same"),
