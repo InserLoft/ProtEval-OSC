@@ -133,7 +133,8 @@ def fetch_reviewed_candidates(task: Any, size: int = 500) -> tuple[list[dict[str
 
 def build_task_controls(task: Any, count: int, size: int,
                         max_composition_distance: float,
-                        hmm_dir: str) -> dict[str, Any]:
+                        hmm_dir: str,
+                        excluded_accessions: set[str]) -> dict[str, Any]:
     retrieved, query_meta = fetch_reviewed_candidates(task, size)
     source_accession = task.source["uniprot"]
     candidates = []
@@ -141,7 +142,7 @@ def build_task_controls(task: Any, count: int, size: int,
     for record in retrieved:
         accession = record.get("accession")
         sequence = record["sequence"]
-        if not accession or accession == source_accession or accession in seen:
+        if not accession or accession in excluded_accessions or accession in seen:
             continue
         seen.add(accession)
         if not task.target_length[0] <= len(sequence) <= task.target_length[1]:
@@ -164,8 +165,6 @@ def build_task_controls(task: Any, count: int, size: int,
         item["composition_l1_distance"], item["accession"]
     ))
     selected = candidates[:count]
-    for item in selected:
-        item["sequence"] = None  # report stores checksum and metadata, not raw sequences
     return {
         "task_id": task.id,
         "status": "complete" if len(selected) >= count else "insufficient_candidates",
@@ -176,7 +175,7 @@ def build_task_controls(task: Any, count: int, size: int,
         "retrieval": {
             **query_meta,
             "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
-            "source_accession_excluded": source_accession,
+            "source_accessions_excluded": sorted(excluded_accessions),
             "database_scope": "UniProtKB/Swiss-Prot reviewed entries",
             "result_cap": min(max(size, 1), 500),
         },
@@ -216,11 +215,15 @@ def main() -> int:
         if missing:
             parser.error(f"unknown task IDs: {sorted(missing)}")
 
+    excluded_accessions = {
+        task.source["uniprot"] for task in load_task_dir(Path(args.tasks))
+    }
     reports = []
     for task in tasks:
         reports.append(build_task_controls(
             task, args.count, args.query_size,
-            args.max_composition_distance, str(ROOT / "pfam")
+            args.max_composition_distance, str(ROOT / "pfam"),
+            excluded_accessions
         ))
     report = {
         "schema_version": "1.0",
