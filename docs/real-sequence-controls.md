@@ -15,9 +15,11 @@ change any task, source accession, canonical sequence, threshold, or manifest.
 
 For each task, the script:
 
-1. Queries reviewed UniProtKB entries in the task's target-length interval.
-   The task's own source accession is excluded in the API query, and every
-   source accession used by the frozen benchmark is excluded again locally.
+1. Resolves the task source's current NCBI taxonomy ID from its UniProt entry,
+   then queries reviewed UniProtKB entries from that same species and within
+   the task's target-length interval. The task's own source accession is
+   excluded in the API query, and every source accession used by the frozen
+   benchmark is excluded again locally.
 2. Rejects sequences containing non-standard amino-acid symbols.
 3. Requires the candidate to pass the task's validity and length checks.
 4. Requires every task-specific target check to fail: target Pfam HMM check
@@ -37,9 +39,10 @@ For each task, the script:
 
 The default maximum composition distance is 0.25. This is a transparent
 screening parameter, not a universal biological equivalence threshold.
-Taxonomy is recorded but not automatically matched; taxonomic comparability
-requires a separate review. A finite search page may not contain enough
-candidates, which is reported rather than silently relaxed.
+Taxonomy is matched at the source species' NCBI taxon ID, and the lineage is
+recorded. This does not match tissue, subcellular localization, or biological
+role. A finite search page may not contain enough candidates, which is
+reported rather than silently relaxing the species constraint.
 
 For family tasks, a candidate is retained only when the target Pfam profile
 does not pass the task's frozen E-value threshold under the configured
