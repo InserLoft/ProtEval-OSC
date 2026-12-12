@@ -211,6 +211,18 @@ def fetch_entry_provenance(accession: str) -> dict[str, Any]:
             for feature in item.get("features", [])
             if feature.get("type") == "Domain"
         ],
+        "family_and_domain_comments": [
+            {
+                "comment_type": comment.get("commentType"),
+                "texts": [
+                    entry.get("value")
+                    for entry in comment.get("texts", [])
+                    if entry.get("value")
+                ],
+            }
+            for comment in item.get("comments", [])
+            if comment.get("commentType") in ("DOMAIN", "SIMILARITY", "FUNCTION")
+        ],
         "go_annotations": [
             {
                 "id": ref.get("id"),
