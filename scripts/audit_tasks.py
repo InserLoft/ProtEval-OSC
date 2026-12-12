@@ -4,7 +4,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import platform
 import random
+import shutil
+import subprocess
 import sys
 import urllib.request
 from collections import Counter
@@ -141,6 +144,44 @@ def audit_hmm(task: Any, repo_root: Path) -> dict[str, Any] | None:
     return {"records": records}
 
 
+
+
+def runtime_metadata() -> dict[str, Any]:
+    metadata: dict[str, Any] = {
+        "python": sys.version.split()[0],
+        "platform": platform.platform(),
+        "random_generator": "random.Random (MT19937)",
+    }
+    try:
+        import Bio
+        metadata["biopython"] = getattr(Bio, "__version__", "unknown")
+    except ImportError:
+        metadata["biopython"] = None
+    try:
+        import pyhmmer
+        metadata["family_backend"] = "pyhmmer"
+        metadata["pyhmmer"] = getattr(pyhmmer, "__version__", "unknown")
+    except ImportError:
+        executable = shutil.which("hmmscan")
+        metadata["family_backend"] = "hmmscan" if executable else None
+        metadata["hmmscan_path"] = executable
+        if executable:
+            try:
+                result = subprocess.run(
+                    [executable, "-h"], capture_output=True, text=True,
+                    timeout=10, check=False,
+                )
+                first_line = next(
+                    (line.strip() for line in result.stdout.splitlines()
+                     if "HMMER" in line),
+                    None,
+                )
+                metadata["hmmscan_version"] = first_line
+            except (OSError, subprocess.SubprocessError):
+                metadata["hmmscan_version"] = None
+    return metadata
+
+
 def audit_task_set(task_dir: Path, repo_root: Path, negative_samples: int = 5,
                    seed: int = 0, verify_uniprot: bool = False) -> dict[str, Any]:
     tasks = load_task_dir(task_dir)
@@ -224,6 +265,7 @@ def audit_task_set(task_dir: Path, repo_root: Path, negative_samples: int = 5,
         "schema_version": "1.0", "benchmark": "ProtEval OSC",
         "task_set": str(task_dir),
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "environment": runtime_metadata(),
         "settings": {"seed": seed, "synthetic_negative_samples_per_category_per_task":
                      negative_samples, "verify_uniprot": verify_uniprot},
         "integrity": {
