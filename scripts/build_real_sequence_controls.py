@@ -86,14 +86,41 @@ def classify_candidate(sequence: str, task: Any, hmm_dir: str) -> dict[str, Any]
     }
 
 
-def uniprot_query(task: Any) -> str:
+def fetch_source_taxonomy(accession: str) -> dict[str, Any]:
+    """Resolve the frozen task source to its current NCBI taxonomy identifier."""
+    request = urllib.request.Request(
+        ENTRY_URL.format(urllib.parse.quote(accession, safe="")),
+        headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+    )
+    with urllib.request.urlopen(request, timeout=60) as response:
+        item = json.loads(response.read().decode("utf-8"))
+        headers = {key.lower(): value for key, value in response.headers.items()}
+    organism = item.get("organism", {})
+    taxon_id = organism.get("taxonId")
+    if not taxon_id:
+        raise ValueError(f"UniProt source {accession} has no NCBI taxonomy ID")
+    return {
+        "source_accession": accession,
+        "source_organism": organism.get("scientificName"),
+        "source_taxon_id": taxon_id,
+        "source_taxonomy_lineage": organism.get("lineage", []),
+        "source_entry_uniprot_release": headers.get("x-uniprot-release", ""),
+        "source_entry_uniprot_release_date": headers.get("x-uniprot-release-date", ""),
+    }
+
+
+def uniprot_query(task: Any, source_taxon_id: int) -> str:
     lo, hi = task.target_length
     excluded = task.source["uniprot"]
-    return f"reviewed:true AND length:[{lo} TO {hi}] AND NOT accession:{excluded}"
+    return (
+        f"reviewed:true AND organism_id:{source_taxon_id} "
+        f"AND length:[{lo} TO {hi}] AND NOT accession:{excluded}"
+    )
 
 
-def fetch_reviewed_candidates(task: Any, size: int = 500) -> tuple[list[dict[str, Any]], dict[str, str]]:
-    query = uniprot_query(task)
+def fetch_reviewed_candidates(task: Any, source_taxon_id: int,
+                              size: int = 500) -> tuple[list[dict[str, Any]], dict[str, str]]:
+    query = uniprot_query(task, source_taxon_id)
     params = urllib.parse.urlencode({
         "query": query,
         "format": "json",
@@ -203,7 +230,10 @@ def build_task_controls(task: Any, count: int, size: int,
                         max_composition_distance: float,
                         hmm_dir: str,
                         excluded_accessions: set[str]) -> dict[str, Any]:
-    retrieved, query_meta = fetch_reviewed_candidates(task, size)
+    source_taxonomy = fetch_source_taxonomy(task.source["uniprot"])
+    retrieved, query_meta = fetch_reviewed_candidates(
+        task, source_taxonomy["source_taxon_id"], size
+    )
     candidates = []
     seen = set()
     for record in retrieved:
@@ -238,7 +268,7 @@ def build_task_controls(task: Any, count: int, size: int,
             break
         try:
             details = fetch_entry_provenance(candidate["accession"])
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as error:
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError, ValueError) as error:
             provenance_errors.append({
                 "accession": candidate["accession"],
                 "error": f"{type(error).__name__}: {error}",
@@ -269,6 +299,7 @@ def build_task_controls(task: Any, count: int, size: int,
             **query_meta,
             "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
             "source_accessions_excluded": sorted(excluded_accessions),
+            "source_taxonomy": source_taxonomy,
             "database_scope": "UniProtKB/Swiss-Prot reviewed entries",
             "result_cap": min(max(size, 1), 500),
         },
@@ -276,7 +307,7 @@ def build_task_controls(task: Any, count: int, size: int,
             "length": "within the task target_length interval",
             "composition_metric": "normalized amino-acid-frequency L1 distance",
             "maximum_composition_distance": max_composition_distance,
-            "taxonomy": "recorded but not matched; manual review required",
+            "taxonomy": "same NCBI species taxon ID as the task source; lineage recorded",
         },
         "interpretation": (
             "Real-sequence controls that fail all task-specific target checks "
