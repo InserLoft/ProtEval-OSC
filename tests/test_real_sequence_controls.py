@@ -4,6 +4,7 @@ from scripts.build_real_sequence_controls import (
     classify_candidate,
     composition,
     composition_distance,
+    uniprot_query,
 )
 
 
@@ -47,3 +48,16 @@ def test_property_control_requires_property_outside_target_window(tmp_path):
     )
     result = classify_candidate("AAAAAAAAAA", task, str(tmp_path))
     assert result["accepted"] is True
+
+
+
+def test_uniprot_query_matches_source_species_and_length():
+    task = SimpleNamespace(
+        target_length=[183, 233],
+        source={"uniprot": "Q9SEU6"},
+    )
+    query = uniprot_query(task, 3702)
+    assert "reviewed:true" in query
+    assert "organism_id:3702" in query
+    assert "length:[183 TO 233]" in query
+    assert "NOT accession:Q9SEU6" in query
