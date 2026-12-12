@@ -24,6 +24,7 @@ from proteval.tasks import load_task_dir  # noqa: E402
 
 AA = "ACDEFGHIKLMNPQRSTVWY"
 SEARCH_URL = "https://rest.uniprot.org/uniprotkb/search"
+ENTRY_URL = "https://rest.uniprot.org/uniprotkb/{}"
 USER_AGENT = "ProtEval-OSC-real-sequence-controls/1.0 (Inserloft Research)"
 
 
@@ -153,6 +154,51 @@ def fetch_reviewed_candidates(task: Any, size: int = 500) -> tuple[list[dict[str
     return records, {"query": query, **release}
 
 
+def fetch_entry_provenance(accession: str) -> dict[str, Any]:
+    """Fetch the full UniProt entry for versioned audit metadata."""
+    request = urllib.request.Request(
+        ENTRY_URL.format(urllib.parse.quote(accession, safe="")),
+        headers={"User-Agent": USER_AGENT, "Accept": "application/json"},
+    )
+    with urllib.request.urlopen(request, timeout=60) as response:
+        item = json.loads(response.read().decode("utf-8"))
+        headers = {key.lower(): value for key, value in response.headers.items()}
+    audit = item.get("entryAudit", {})
+    sequence = item.get("sequence", {}).get("value", "")
+    return {
+        "entry_version": audit.get("entryVersion"),
+        "entry_created": audit.get("entryCreated"),
+        "entry_last_annotation_update": audit.get("lastAnnotationUpdateDate"),
+        "sequence_version": item.get("sequence", {}).get("version", audit.get("sequenceVersion")),
+        "sequence_modified": item.get("sequence", {}).get("modified", audit.get("lastSequenceUpdateDate")),
+        "detail_sequence_sha256": sha256_text(sequence) if sequence else None,
+        "detail_sequence_matches_search": bool(sequence),
+        "protein_existence": item.get("proteinExistence"),
+        "domain_features": [
+            {
+                "type": feature.get("type"),
+                "description": feature.get("description"),
+                "begin": feature.get("begin"),
+                "end": feature.get("end"),
+            }
+            for feature in item.get("features", [])
+            if feature.get("type") == "Domain"
+        ],
+        "go_annotations": [
+            {
+                "id": ref.get("id"),
+                "properties": ref.get("properties", []),
+            }
+            for ref in item.get("uniProtKBCrossReferences", [])
+            if ref.get("database") == "GO"
+        ],
+        "taxonomy_lineage": item.get("organism", {}).get("lineage", []),
+        "entry_retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+        "entry_uniprot_release": headers.get("x-uniprot-release", ""),
+        "entry_uniprot_release_date": headers.get("x-uniprot-release-date", ""),
+    }
+
+
 def build_task_controls(task: Any, count: int, size: int,
                         max_composition_distance: float,
                         hmm_dir: str,
@@ -185,13 +231,39 @@ def build_task_controls(task: Any, count: int, size: int,
     candidates.sort(key=lambda item: (
         item["composition_l1_distance"], item["accession"]
     ))
-    selected = candidates[:count]
+    selected = []
+    provenance_errors = []
+    for candidate in candidates:
+        if len(selected) >= count:
+            break
+        try:
+            details = fetch_entry_provenance(candidate["accession"])
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as error:
+            provenance_errors.append({
+                "accession": candidate["accession"],
+                "error": f"{type(error).__name__}: {error}",
+            })
+            continue
+        if details["detail_sequence_sha256"] != candidate["sequence_sha256"]:
+            provenance_errors.append({
+                "accession": candidate["accession"],
+                "error": "sequence changed between search and full-entry retrieval",
+            })
+            continue
+        selected.append({**candidate, **details})
+
+    status = (
+        "complete" if len(selected) >= count
+        else "provenance_incomplete" if provenance_errors
+        else "insufficient_candidates"
+    )
     return {
         "task_id": task.id,
-        "status": "complete" if len(selected) >= count else "insufficient_candidates",
+        "status": status,
         "requested_controls": count,
         "retrieved_reviewed_records": len(retrieved),
         "criterion_negative_controls_found": len(candidates),
+        "provenance_detail_errors": provenance_errors,
         "selected_controls": selected,
         "retrieval": {
             **query_meta,
